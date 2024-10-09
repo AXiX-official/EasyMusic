@@ -91,7 +91,6 @@ network.cpp：网络请求相关
 player.cpp：音乐播放器抽象类  
 ## 其他文件
 xmake.lua：xmake的工程文件
-EasyMusic.ico：项目图标  
 Makefile.win：编译规则文件（DEV-C++自动生成）
 # 协作
 ## 1.如果你想加入此项目的协作组织并作出贡献  

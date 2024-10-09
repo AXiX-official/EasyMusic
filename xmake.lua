@@ -22,6 +22,7 @@ target("EasyMusic")
     set_kind("binary")
     add_files("*.cpp")
     add_files("tooltip/*.cpp")
+    add_files("res/resource.rc")
 
     if is_plat("windows") then
         add_syslinks("gdi32", "dwmapi")
@@ -31,3 +32,7 @@ target("EasyMusic")
     if is_mode("release") and is_plat("windows") then
         add_packages("vc-ltl5")
     end
+
+    after_build(function (target)
+        os.cp("res/emf", target:targetdir() .. "/res/emf")
+    end)

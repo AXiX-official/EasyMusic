@@ -12,8 +12,8 @@ int init_wc_Class(HINSTANCE hInstance){
 	Mainwin.style		 = CS_HREDRAW | CS_VREDRAW | CS_PARENTDC;
 	Mainwin.hbrBackground = CreateSolidBrush(RGB(255,255,255));
 	Mainwin.lpszClassName = TEXT("Mainwin");
-	Mainwin.hIcon		 = (HICON)LoadImage(NULL, TEXT(".\\res\\ico\\netmusic_logoS.ico"), IMAGE_ICON, 0, 0, LR_LOADFROMFILE);
-	Mainwin.hIconSm		 = (HICON)LoadImage(NULL, TEXT(".\\res\\ico\\netmusic_logoS.ico"), IMAGE_ICON, 0, 0, LR_LOADFROMFILE);
+	Mainwin.hIcon		 = LoadIcon(hInstance, MAKEINTRESOURCE(IDI_EASYMUSIC_ICON));
+	Mainwin.hIconSm		 = LoadIcon(hInstance, MAKEINTRESOURCE(IDI_EASYMUSIC_ICON));
 	cheackClass(Mainwin);
 	
 	//head栏类

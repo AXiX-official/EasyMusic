@@ -18,6 +18,7 @@
 
 #include "utils.h"
 #include "player_service.h"
+#include "res/resource.h"
 
 //主窗口事件
 LRESULT CALLBACK WndProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM lParam);

@@ -5,8 +5,6 @@ std::wstring appName = L"很容易音乐";
 std::map<int,HWND> HWNDM;
 std::map<int,HBITMAP> BITM;
 double constDPI = 1;
-//由于没有时间去弄网易云官方的api，这里先使用来自cloud-music.pl-fe.cn
-std::string domainName = "cloud-music.pl-fe.cn";
 Player player;
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow) {
 	SetProcessDPIAware();

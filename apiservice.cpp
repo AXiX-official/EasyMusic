@@ -2,7 +2,7 @@
 
 #include <cpr/cpr.h>
 
-constexpr auto APIDOMAIN = "http://cloud-music.pl-fe.cn";
+constexpr auto APIDOMAIN = "https://neteasecloudmusicapi.vercel.app";
 
 template<typename InputType>
 std::tuple<int, std::string> apiservice::HTTP_Get(InputType url) {

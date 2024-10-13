@@ -68,7 +68,7 @@ void Player::SetMusic(std::string& bvid){
 	if (!liveStreamInfo) {
 		return;
 	}
-	auto url = biliapi::util::s2ws(liveStreamInfo->url);
+	auto url = s2ws(liveStreamInfo->url);
 	auto hr = g_pPlayer->OpenURLHLS(url);
 	this->playing = g_pPlayer->IsPlaying() ? 1 : 0;
 
@@ -94,10 +94,11 @@ void Player::UpdateTotalTime(){
 void Player::UpdatePosition(){
 	auto lPosition = g_pPlayer->GetCurrentPosition();
 	this->position = lPosition;
-	std::chrono::hh_mm_ss time{ std::chrono::seconds(lPosition) };
+	/*std::chrono::hh_mm_ss time{ std::chrono::seconds(lPosition) };
 	auto mm = time.minutes().count() + time.hours().count() * 60;
 	auto ss = time.seconds().count();
-	this->position_str = std::format("{}{}:{}{}", (mm < 10 ? "0" : ""), mm, (ss < 10 ? "0" : ""), ss);
+	this->position_str = std::format("{}{}:{}{}", (mm < 10 ? "0" : ""), mm, (ss < 10 ? "0" : ""), ss);*/
+	this->position_str = Second2WString(lPosition);
 }
 
 void Player::Play(){
@@ -130,6 +131,7 @@ void Player::PlayFromPosition(long position){
 		this->playing = 1;
 		SetTimer(HWNDM[H_PlayingControl],163,1000,NULL);
 	}*/
+	g_pPlayer->SetPosition(position * 10000000);
 }
 
 int Player::getVolume(){

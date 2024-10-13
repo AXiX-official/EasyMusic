@@ -1,13 +1,11 @@
 #pragma once
 
 #include <array>
-#include <codecvt>
-#include <locale>
 #include <windows.h>
-#define CRYPTOPP_ENABLE_NAMESPACE_WEAK 1
 #include <nlohmann/json.hpp>
 #include <wincrypt.h>
-#include "../winget.hpp"
+#include "../util/winget.hpp"
+#include "../util/utfconvert.h"
 
 namespace biliapi {
 
@@ -284,15 +282,5 @@ namespace biliapi {
          * @brief 从search API返回的文本中去除`<em class="keyword">`和`</em>`标签
          */
         std::string RemoveKeywordTag(const std::string& input);
-
-        /**
-         * @brief 将`std::string`转换为`std::wstring`
-         */
-        std::wstring s2ws(const std::string& str);
-
-        /**
-         * @brief 将`std::wstring`转换为`std::string`
-         */
-        std::string ws2s(const std::wstring& wstr);
     }
 }

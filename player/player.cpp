@@ -947,7 +947,6 @@ uint64_t CPlayer::GetTotalTime()
 {
     MFTIME duration = 0;
     GetSourceDuration(m_pSource, &duration);
-    // 单位是100纳秒，转
     return duration / 10000000;
 }
 
@@ -1037,4 +1036,38 @@ done:
     {
         pAudioVolume->Release();
     }
+}
+
+HRESULT CPlayer::SetPosition(const MFTIME &hnsPosition) {
+    PlayerState prevState = m_state;
+
+    if (m_state == OpenPending) {
+        HRESULT hr = m_pSession->Stop();
+        if (FAILED(hr)) {
+            return hr;
+        }
+        m_state = Stopped;
+    }
+
+    if (m_pSession == NULL)
+    {
+        return MF_E_INVALIDREQUEST;
+    }
+
+    HRESULT hr = S_OK;
+
+    PROPVARIANT varStart;
+    varStart.vt = VT_I8;
+    varStart.hVal.QuadPart = hnsPosition;
+
+    hr =  m_pSession->Start(NULL, &varStart);
+
+    if (SUCCEEDED(hr))
+    {
+        // 恢复播放状态
+        if (prevState == Started) {
+            hr = m_pSession->Start(NULL, NULL);
+        }
+    }
+    return hr;
 }

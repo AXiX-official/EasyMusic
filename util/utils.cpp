@@ -69,3 +69,18 @@ HBITMAP LoadJPGAsBitmap(const std::string& data) {
     Gdiplus::GdiplusShutdown(gdiplusToken);
     return hBitmap;
 }
+
+std::string Second2WString(uint32_t second) {
+    uint32_t hours = second / 3600;
+    uint32_t minutes = (second % 3600) / 60;
+    uint32_t seconds = second % 60;
+
+    std::stringstream ss;
+    if (hours > 0) {
+        ss << std::setw(2) << std::setfill('0') << hours << ":";
+    }
+    ss << std::setw(2) << std::setfill('0') << minutes << ":"
+       << std::setw(2) << std::setfill('0') << seconds;
+
+    return ss.str();
+}

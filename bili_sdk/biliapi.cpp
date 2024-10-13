@@ -36,7 +36,7 @@ namespace biliapi {
         durlinfo_.order = j["order"].get<uint32_t>();
         durlinfo_.length = j["length"].get<uint64_t>();
         durlinfo_.size = j["size"].get<uint64_t>();
-        durlinfo_.url = biliapi::util::s2ws(j["url"].get<std::string>());
+        durlinfo_.url = s2ws(j["url"].get<std::string>());
     }
 
     void from_json(const nlohmann::json& j, VideoInfo& videoinfo_) {
@@ -274,7 +274,7 @@ namespace biliapi {
 
         std::tuple<int, SearchResultPtr> SearchVideo(const std::wstring& keyword, uint32_t page) {
             auto params = nlohmann::json{
-                {"keyword", biliapi::util::ws2s(keyword)},
+                {"keyword", ws2s(keyword)},
                 {"search_type", "video"},
                 {"page", page}
             };
@@ -374,20 +374,6 @@ namespace biliapi {
             }
             
             return result;
-        }
-
-        std::wstring s2ws(const std::string& str) {
-            int size_needed = MultiByteToWideChar(CP_UTF8, 0, str.c_str(), (int)str.size(), NULL, 0);
-            std::wstring wstrTo(size_needed, 0);
-            MultiByteToWideChar(CP_UTF8, 0, str.c_str(), (int)str.size(), &wstrTo[0], size_needed);
-            return wstrTo;
-        }
-
-        std::string ws2s(const std::wstring& wstr) {
-            int size_needed = WideCharToMultiByte(CP_UTF8, 0, wstr.c_str(), (int)wstr.size(), NULL, 0, NULL, NULL);
-            std::string strTo(size_needed, 0);
-            WideCharToMultiByte(CP_UTF8, 0, wstr.c_str(), (int)wstr.size(), &strTo[0], size_needed, NULL, NULL);
-            return strTo;
         }
     }
 }

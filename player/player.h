@@ -1,12 +1,4 @@
-// THIS CODE AND INFORMATION IS PROVIDED "AS IS" WITHOUT WARRANTY OF
-// ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING BUT NOT LIMITED TO
-// THE IMPLIED WARRANTIES OF MERCHANTABILITY AND/OR FITNESS FOR A
-// PARTICULAR PURPOSE.
-//
-// Copyright (c) Microsoft Corporation. All rights reserved.
-
-#ifndef PLAYER_H
-#define PLAYER_H
+#pragma once
 
 #include <new>
 #include <windows.h>
@@ -79,7 +71,7 @@ public:
     bool          IsPlaying();
     float         GetVolume();
     void          SetVolume(float volume);
-    
+    HRESULT       SetPosition(const MFTIME &hnsPosition);
     BOOL          HasVideo() const { return (m_pVideoDisplay != NULL);  }
 
 protected:
@@ -117,7 +109,5 @@ protected:
     HWND                    m_hwndEvent;        // App window to receive events.
     PlayerState             m_state;            // Current state of the media session.
     HANDLE                  m_hCloseEvent;      // Event to wait on while closing.
-    bool                    m_bLoop;
+    BOOL                    m_bLoop;            // Loop flag.
 };
-
-#endif PLAYER_H

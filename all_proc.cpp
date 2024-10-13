@@ -1458,7 +1458,7 @@ LRESULT CALLBACK PlayingControlProc(HWND hwnd, UINT Message, WPARAM wParam, LPAR
 				long newPosition = Pmousex/(progressWidth*1.0)*player.totalTime;
 				
 				//计算当前播放的长度
-				int mm = 0;
+				/*int mm = 0;
 				int ss;
 				newPosition = newPosition/1000;
 				while(newPosition>59){
@@ -1466,7 +1466,8 @@ LRESULT CALLBACK PlayingControlProc(HWND hwnd, UINT Message, WPARAM wParam, LPAR
 					mm++;
 				}
 				ss=newPosition;
-				std::wstring tooltipcontext = (mm<10?L"0":L"") + std::to_wstring(mm)+L":" + (ss<10?L"0":L"") + std::to_wstring(ss);
+				std::wstring tooltipcontext = (mm<10?L"0":L"") + std::to_wstring(mm)+L":" + (ss<10?L"0":L"") + std::to_wstring(ss);*/
+				std::wstring tooltipcontext = s2ws(Second2WString(newPosition));
 				POINT pt;
 				GetCursorPos(&pt);
 				tooltip.Show_(tooltipcontext,pt.x,pt.y);
@@ -2407,7 +2408,7 @@ LRESULT CALLBACK SearchItemInfoProc(HWND hwnd, UINT Message, WPARAM wParam, LPAR
 			break;
 		case WM_LBUTTONDBLCLK:{
 			int ctrlId = GetDlgCtrlID(hwnd);
-			//MessageBoxW(NULL,biliapi::util::s2ws(SearchItemInfo[ctrlId-1].bvid).c_str(),L"提示",MB_OK);
+			//MessageBoxW(NULL,s2ws(SearchItemInfo[ctrlId-1].bvid).c_str(),L"提示",MB_OK);
 			player.SetMusic(SearchItemInfo[ctrlId-1].bvid);
 			player.Play();
 			//std::cout<<ctrlId<<":"<<SearchItemInfo[ctrlId-1].aid<<std::endl;

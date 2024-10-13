@@ -2,6 +2,8 @@
 #define EASYMUSIC_UTILS_H_
 
 #include <string>
+#include <sstream>
+#include <iomanip>
 #include <windows.h>
 #include <gdiplus.h>
 #include <vector>
@@ -27,5 +29,7 @@ inline constexpr uint8_t HexToByte(const char* hex) {
 inline constexpr COLORREF HexRGB(const char* hex) {
 	return RGB(HexToByte(hex + 1), HexToByte(hex + 3), HexToByte(hex + 5));
 }
+
+std::string Second2WString(uint32_t second);
 
 #endif // !EASYMUSIC_UTILS_H_

@@ -1,6 +1,7 @@
 #ifndef __UTFCONVERT_H__
 #define __UTFCONVERT_H__
 #include <string>
+#include <windows.h>
 
 
 // 从UTF16编码字符串构建，需要带BOM标记
@@ -17,5 +18,9 @@ std::u16string utf8_to_utf16le(const std::string& u8str, bool addbom = false, bo
 
 // 获取转换为UTF-16 BE的字符串
 std::u16string utf8_to_utf16be(const std::string& u8str, bool addbom = false, bool* ok = NULL);
+
+std::wstring s2ws(const std::string& str);
+
+std::string ws2s(const std::wstring& wstr);
 
 #endif //! __UTFCONVERT_H__

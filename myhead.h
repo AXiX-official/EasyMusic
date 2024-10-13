@@ -14,7 +14,7 @@
 #include <windef.h>
 #include <dwmapi.h>
 
-#include "utils.h"
+#include "util/utils.h"
 #include "player/player.h"
 #include "res/resource.h"
 #include "bili_sdk/biliapi.h"

@@ -24,6 +24,7 @@ target("MoMo")
         "*.cpp",
         "tooltip/*.cpp",
         "res/*.rc",
+        "util/*.cpp",
         "bili_sdk/biliapi.cpp",
         "player/*.cpp"
     )

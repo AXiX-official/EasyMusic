@@ -22,7 +22,7 @@
 #include <mferror.h>
 #include <evr.h>
 
-#include "resource.h"
+#include "../res/resource.h"
 
 template <class T> void SafeRelease(T **ppT)
 {

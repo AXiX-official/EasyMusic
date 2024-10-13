@@ -23,10 +23,9 @@ target("MoMo")
     add_files(
         "*.cpp",
         "tooltip/*.cpp",
-        "res/resource.rc",
+        "res/*.rc",
         "bili_sdk/biliapi.cpp",
-        "test/media/*.cpp",
-        "test/media/*.rc"
+        "player/*.cpp"
     )
 
     add_syslinks(

@@ -2,9 +2,9 @@
 #ifndef MYHEAD_H
 #define MYHEAD_H
 #include <iostream>
-#include<string>
-#include<assert.h>
-#include<fstream>
+#include <string>
+#include <assert.h>
+#include <fstream>
 #include <format>
 #include <windows.h>
 #include <windowsx.h>
@@ -15,7 +15,7 @@
 #include <dwmapi.h>
 
 #include "utils.h"
-#include "test/media/player.h"
+#include "player/player.h"
 #include "res/resource.h"
 #include "bili_sdk/biliapi.h"
 

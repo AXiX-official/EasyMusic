@@ -139,7 +139,7 @@ ULONG CPlayer::Release()
 }
 
 //  Open a URL for playback.
-HRESULT CPlayer::OpenURL(const std::wstring& sURL)
+HRESULT CPlayer::OpenURL(const std::wstring& sURL, bool loop)
 {
     // 1. Create a new media session.
     // 2. Create the media source.
@@ -149,6 +149,8 @@ HRESULT CPlayer::OpenURL(const std::wstring& sURL)
 
     IMFTopology *pTopology = NULL;
     IMFPresentationDescriptor* pSourcePD = NULL;
+
+    m_bLoop = loop;
 
     // Create the media session.
     HRESULT hr = CreateSession();
@@ -240,41 +242,6 @@ HRESULT CPlayer::Stop()
         m_state = Stopped;
     }
     return hr;
-}
-
-//  Repaint the video window. Call this method on WM_PAINT.
-
-HRESULT CPlayer::Repaint()
-{
-    if (m_pVideoDisplay)
-    {
-        return m_pVideoDisplay->RepaintVideo();
-    }
-    else
-    {
-        return S_OK;
-    }
-}
-
-//  Resize the video rectangle.
-//
-//  Call this method if the size of the video window changes.
-
-HRESULT CPlayer::ResizeVideo(WORD width, WORD height)
-{
-    if (m_pVideoDisplay)
-    {
-        // Set the destination rectangle.
-        // Leave the default source rectangle (0,0,1,1).
-
-        RECT rcDest = { 0, 0, width, height };
-
-        return m_pVideoDisplay->SetVideoPosition(NULL, &rcDest);
-    }
-    else
-    {
-        return S_OK;
-    }
 }
 
 //  Callback for the asynchronous BeginGetEvent method.
@@ -440,6 +407,17 @@ HRESULT CPlayer::OnPresentationEnded(IMFMediaEvent *pEvent)
 {
     // The session puts itself into the stopped state automatically.
     m_state = Stopped;
+
+    if (m_bLoop)
+    {
+        HRESULT hr = StartPlayback();
+        if (FAILED(hr))
+        {
+            // Handle the error (e.g., log it, return an error code, etc.)
+            return hr;
+        }
+    }
+
     return S_OK;
 }
 
@@ -1007,4 +985,56 @@ done:
     SafeRelease(&pClock);
     SafeRelease(&pPresentationClock);
     return currentTime;
+}
+
+float CPlayer::GetVolume()
+{
+    IMFSimpleAudioVolume *pAudioVolume = NULL;
+    float volume = 0.0f;
+
+    // Get the audio volume interface from the media session.
+    HRESULT hr = m_pSession->QueryInterface(IID_PPV_ARGS(&pAudioVolume));
+    if (FAILED(hr))
+    {
+        goto done;
+    }
+
+    // Get the current volume.
+    hr = pAudioVolume->GetMasterVolume(&volume);
+    if (FAILED(hr))
+    {
+        goto done;
+    }
+
+done:
+    if (pAudioVolume)
+    {
+        pAudioVolume->Release();
+    }
+    return volume;
+}
+
+void CPlayer::SetVolume(float volume)
+{
+    IMFSimpleAudioVolume *pAudioVolume = NULL;
+
+    // Get the audio volume interface from the media session.
+    HRESULT hr = m_pSession->QueryInterface(IID_PPV_ARGS(&pAudioVolume));
+    if (FAILED(hr))
+    {
+        goto done;
+    }
+
+    // Set the volume.
+    hr = pAudioVolume->SetMasterVolume(volume);
+    if (FAILED(hr))
+    {
+        goto done;
+    }
+
+done:
+    if (pAudioVolume)
+    {
+        pAudioVolume->Release();
+    }
 }

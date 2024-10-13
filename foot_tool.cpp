@@ -8,7 +8,7 @@ int Loadfoot(HINSTANCE hInstance,HWND hwnd){
 	int width = Mainrect.right - Mainrect.left;
 	
 	HWND H_PlayingInfo = CreateWindowW( L"STATIC",L"底部左侧播放中的歌曲信息",WS_VISIBLE | WS_CHILD,
-									    DPI(12),height-DPI(55),DPI(250),
+									    DPI(12),height-DPI(55),DPI(350),
 									    DPI(43),hwnd,NULL,
 									    (HINSTANCE)GetWindowLongPtr(hwnd, GWLP_HINSTANCE),NULL);
 	SetWindowLongPtr(H_PlayingInfo, GWLP_WNDPROC, (LONG_PTR)footLProc);

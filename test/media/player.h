@@ -67,7 +67,7 @@ public:
     STDMETHODIMP  Invoke(IMFAsyncResult* pAsyncResult);
 
     // Playback
-    HRESULT       OpenURL(const std::wstring& sURL);
+    HRESULT       OpenURL(const std::wstring& sURL, bool loop = false);
     HRESULT       Play();
     HRESULT       Pause();
     HRESULT       Stop();
@@ -77,10 +77,8 @@ public:
     uint64_t      GetTotalTime();
     uint64_t      GetCurrentPosition();
     bool          IsPlaying();
-
-    // Video functionality
-    HRESULT       Repaint();
-    HRESULT       ResizeVideo(WORD width, WORD height);
+    float         GetVolume();
+    void          SetVolume(float volume);
     
     BOOL          HasVideo() const { return (m_pVideoDisplay != NULL);  }
 
@@ -119,6 +117,7 @@ protected:
     HWND                    m_hwndEvent;        // App window to receive events.
     PlayerState             m_state;            // Current state of the media session.
     HANDLE                  m_hCloseEvent;      // Event to wait on while closing.
+    bool                    m_bLoop;
 };
 
 #endif PLAYER_H

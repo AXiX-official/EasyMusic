@@ -12,13 +12,13 @@ add_rules("mode.debug", "mode.release")
 
 set_encodings("source:utf-8")
 
-add_requires("stb", "cpr", "nlohmann_json", "cryptopp", "cpp-httplib", "openssl3")
+add_requires("stb", "nlohmann_json")
 
 if is_mode("release") then
     add_requires("vc-ltl5")
 end
 
-target("EasyMusic")
+target("MoMo")
     set_kind("binary")
     add_files(
         "*.cpp",
@@ -29,9 +29,15 @@ target("EasyMusic")
         "test/media/*.rc"
     )
 
-    add_syslinks("gdi32", "dwmapi", "mf", "mfuuid", "mfplat", "user32", "ole32", "strmiids", "shlwapi")
+    add_syslinks(
+        "gdi32", "gdiplus", "dwmapi", 
+        "mf", "mfuuid", "mfplat", 
+        "user32", "ole32", "advapi32",
+        "strmiids", "shlwapi",
+        "winhttp"
+    )
 
-    add_packages("stb", "cpr", "nlohmann_json", "cryptopp")
+    add_packages("stb", "nlohmann_json")
     if is_mode("release") and is_plat("windows") then
         add_packages("vc-ltl5")
     end

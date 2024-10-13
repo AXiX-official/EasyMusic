@@ -46,21 +46,11 @@ void ToSearchMusic(std::wstring keyword){
 
 		SearchItemInfo[i].id = i + 1;
 		SearchItemInfo[i].title = utf8_to_utf16le(song.title);
-		//SearchItemInfo[i].aid = song.aid;
 		SearchItemInfo[i].bvid = song.bvid;
 		SearchItemInfo[i].artist = utf8_to_utf16le(song.author.name);
-		SearchItemInfo[i].album = utf8_to_utf16le(TEXT("未知专辑"));
+		SearchItemInfo[i].album = utf8_to_utf16le(std::string("Unkonw"));
 		SearchItemInfo[i].length = song.duration;
 		SearchItemInfo[i].heat = song.play;
-		/*int mm = 0;
-		int ss;
-		int duration = song.duration / 1000;
-		while (duration > 59) {
-			duration -= 60;
-			mm++;
-		}
-		ss = duration;*/
-		//SearchItemInfo[i].length = std::format("{}{}:{}{}", (mm < 10 ? "0" : ""), mm, (ss < 10 ? "0" : ""), ss);
 	}
 	SearchResultPage.itemNum = songresult->videos.size();
 
@@ -97,6 +87,16 @@ LRESULT CALLBACK searchEditProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM l
 					memset(Text,0,255);
 					GetWindowTextW(hwnd,Text,len+1);
 					//cout<<"接收到:"<<len<<"->"<<Text<<endl;
+					// live: 开头转SetLive
+					/*if (wcsncmp(Text, L"live:", 5) == 0)
+					{
+						std::wstring wstr(Text);
+						std::string str(wstr.begin(), wstr.end());
+						str = str.substr(5);
+						uint64_t mid = std::stoull(str);
+						player.SetLive(mid);
+						return 0;
+					}*/
 					ToSearchMusic(Text);
 	                return 0;
 				}

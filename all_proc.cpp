@@ -659,8 +659,35 @@ LRESULT CALLBACK logoProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM lParam)
 				SelectObject(hdc, GetStockObject(WHITE_BRUSH));
 				Ellipse (hdc, DDPI(5), DDPI(3), DDPI(31), DDPI(29));
 				SelectObject(hdc, GetStockObject(NULL_BRUSH));
-				
+
+				POINT points[] = {
+					{DDPI(22.6), DDPI(8.7)},
+					{DDPI(20.5), DDPI(8.1)},
+					{DDPI(18.7), DDPI(9.6)},
+					{DDPI(20.3), DDPI(16.1)},
+					{DDPI(18.2), DDPI(18.5)},
+					{DDPI(15.6), DDPI(16)},
+					{DDPI(17.4), DDPI(12.9)},
+					{DDPI(21.3), DDPI(12.6)},
+					{DDPI(24.4), DDPI(16.6)},
+					{DDPI(23.5), DDPI(20.5)},
+					{DDPI(18.9), DDPI(23.4)},
+					{DDPI(13.8), DDPI(21.9)},
+					{DDPI(11), DDPI(17.2)},
+					{DDPI(12.4), DDPI(12.2)},
+					{DDPI(16), DDPI(9.5)}
+				};
+
 				HPEN hpen_red = CreatePen(PS_SOLID, DPI(2), RGB(236,65,65));
+				SelectObject(hdc, (HGDIOBJ)hpen_red);
+
+				// 使用预存的点阵绘制多边形
+				MoveToEx(hdc, points[0].x, points[0].y, NULL);
+				for (int i = 1; i < sizeof(points)/sizeof(points[0]); ++i) {
+					LineTo(hdc, points[i].x, points[i].y);
+				}
+				
+				/*HPEN hpen_red = CreatePen(PS_SOLID, DPI(2), RGB(236,65,65));
 				SelectObject(hdc, (HGDIOBJ)hpen_red);
 				MoveToEx(hdc,DDPI(22.6),DDPI(8.7),NULL);
 				LineTo(hdc,DDPI(20.5),DDPI(8.1));
@@ -676,7 +703,7 @@ LRESULT CALLBACK logoProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM lParam)
 				LineTo(hdc,DDPI(13.8),DDPI(21.9));
 				LineTo(hdc,DDPI(11),DDPI(17.2));
 				LineTo(hdc,DDPI(12.4),DDPI(12.2));
-				LineTo(hdc,DDPI(16),DDPI(9.5));
+				LineTo(hdc,DDPI(16),DDPI(9.5));*/
 				
 				//Rectangle(hdc,0,0,ps.rcPaint.right,ps.rcPaint.bottom);
 				
@@ -1139,24 +1166,25 @@ LRESULT CALLBACK footLProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM lParam
 				    
 				    //图片位置
 				    //gdi只支持显示bitmap图片，而网易云返回jpeg格式，此处需要将jpeg转为bitmap，没研究出来，所以没搞
-				    RoundRect(hdc,0,0,DPI(43),DPI(43),DPI(7),DPI(7));
-					auto hBmp = create_bitmap(load_image(player.albumPic));
+				    RoundRect(hdc,0,0,DPI(64.5),DPI(43),DPI(7),DPI(7));
+					//auto hBmp = create_bitmap(load_image(player.albumPic));
+					//auto hBmp = player.albumPic;
 					auto cdc = CreateCompatibleDC(hdc);
-					SelectObject(cdc, hBmp);
+					SelectObject(cdc, player.albumPic);
 					BITMAP bm;
-					GetObject(hBmp, sizeof(bm), &bm);
-					int nWidth = DPI(43);
+					GetObject(player.albumPic, sizeof(bm), &bm);
+					int nWidth = DPI(64.5);
 					int nHeight = DPI(43);
                     SetStretchBltMode(hdc,HALFTONE);//防止图片缩小失真
 					StretchBlt(hdc, 0, 0, nWidth, nHeight, cdc, 0, 0, bm.bmWidth, bm.bmHeight, SRCCOPY);//拉伸拷贝
-					DeleteObject(hBmp);
+					//DeleteObject(player.albumPic);
 					DeleteDC(cdc);
 				    
 				    //歌曲名
 				    HFONT hFont = CreateFont(DPI(19), 0, 0, 0, 500, FALSE, FALSE, FALSE, DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, DEFAULT_QUALITY, DEFAULT_PITCH | FF_DONTCARE, TEXT("Microsoft YaHei"));
 				    HFONT holdFont = (HFONT)SelectObject(hdc, hFont);
 				    RECT SongNameRc;
-				    SongNameRc.left = DPI(49);
+				    SongNameRc.left = DPI(71);
 				    SongNameRc.top = DPI(3);
 				    SongNameRc.bottom = DPI(21);
 				    SongNameRc.right = ps.rcPaint.right-SongNameRc.left;
@@ -1170,7 +1198,7 @@ LRESULT CALLBACK footLProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM lParam
 				    
 				    
 				    RECT ArtistNameRc;
-				    ArtistNameRc.left = DPI(49);
+				    ArtistNameRc.left = DPI(71);
 				    ArtistNameRc.top = DPI(23);
 				    ArtistNameRc.bottom = DPI(38);
 				    ArtistNameRc.right = ps.rcPaint.right-ArtistNameRc.left;

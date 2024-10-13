@@ -13,11 +13,8 @@
 #include <string>
 #include <windef.h>
 #include <dwmapi.h>
-//#include <mmsystem.h>
-#include <wininet.h>
 
 #include "utils.h"
-//#include "player_service.h"
 #include "test/media/player.h"
 #include "res/resource.h"
 #include "bili_sdk/biliapi.h"
@@ -75,6 +72,8 @@ LRESULT CALLBACK searchEditProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM l
 LRESULT CALLBACK SearchResultPageProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM lParam);
 //音乐搜索结果项目
 LRESULT CALLBACK SearchItemInfoProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM lParam);
+
+//LRESULT CALLBACK SearchItemInfoProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM lParam);
 
 
 
@@ -146,7 +145,8 @@ class Player{
 		std::u16string name;
 		std::u16string artist;
 		std::string album;
-		std::string albumPic;
+		//std::string albumPic;
+		HBITMAP albumPic;
 		std::string url;
 		std::string cover;
 		std::string lrc;
@@ -161,6 +161,7 @@ class Player{
 		int newVolume;
 		int theVolumeBeforeMute;
 		void SetMusic(std::string& bvid);
+		//void SetLive(uint64_t cid);
 		void ProgressLoop();
 
 		void Play();

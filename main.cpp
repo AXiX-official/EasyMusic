@@ -1,7 +1,7 @@
 #include "myhead.h"
 #include "running_info/running_info.h"
 
-std::wstring appName = L"很容易音乐";
+std::wstring appName = L"MoMo";
 std::map<int,HWND> HWNDM;
 std::map<int,HBITMAP> BITM;
 double constDPI = 1;
@@ -31,7 +31,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	//通过dwm的小技巧 保留无边框窗口的阴影，不知道什么原理，官方文档也没说
 	const MARGINS shadow_on = { 0, 0, 0, 1 };
 	DwmExtendFrameIntoClientArea(hwnd, &shadow_on);
-	
+
 	HWNDM[H_MAIN_WIN]=hwnd;
 	//加载head栏
 	Loadhead(hInstance,hwnd);
@@ -45,7 +45,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	biliapi::Init();
 	HRESULT hr = CPlayer::CreateInstance(hwnd, hwnd, &g_pPlayer); 
 	
-	//player.SetMusic(458250398);
+	//player.SetMusic("BV1iQ4y1u7u2");
 
 	//消息循环
 	MSG msg;

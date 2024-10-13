@@ -63,17 +63,24 @@ namespace biliapi {
         basicvideoinfo_.owner = data["owner"].get<Owner>();
     }
 
-    void from_json(const nlohmann::json& j, LiveInfo& liveinfo_) {
-        liveinfo_.code = j["code"].get<int>();
+    void from_json(const nlohmann::json& j, MasterInfo& masterinfo_) {
+        auto info = j["data"]["info"];
+        masterinfo_.uid = info["uid"].get<uint64_t>();
+        masterinfo_.uname = info["uname"].get<std::string>();
+        masterinfo_.face = info["face"].get<std::string>();
+        masterinfo_.desc = info["desc"].get<std::string>();
+    }
+
+    void from_json(const nlohmann::json& j, LiveRoomInfo& liveroominfo_) {
+        liveroominfo_.code = j["code"].get<int>();
         auto data = j["data"];
-        liveinfo_.uid = data["uid"].get<uint64_t>();
-        liveinfo_.room_id = data["room_id"].get<uint64_t>();
-        liveinfo_.attention = data["attention"].get<uint32_t>();
-        liveinfo_.online = data["online"].get<uint32_t>();
-        liveinfo_.live_status = data["live_status"].get<int>();
-        liveinfo_.background = data["background"].get<std::string>();
-        liveinfo_.title = data["title"].get<std::string>();
-        liveinfo_.user_cover = data["user_cover"].get<std::string>();
+        liveroominfo_.live_status = data["live_status"].get<int>();
+        std::string url = data["url"].get<std::string>();
+        //https://live.bilibili.com/5441
+        // room_id = 5441
+        liveroominfo_.room_id = std::stoull(url.substr(url.find_last_of('/') + 1));
+        liveroominfo_.title = data["title"].get<std::string>();
+        liveroominfo_.cover = data["cover"].get<std::string>();
     }
 
     void from_json(const nlohmann::json& j, LiveStreamInfo& livestreaminfo_) {
@@ -86,22 +93,17 @@ namespace biliapi {
     }
 
     std::tuple<int, std::string> Get(const std::string& url, nlohmann::json& params) {
-        const auto header = cpr::Header {
+        const auto header = wgt::Header {
             {"User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36"},
             {"Referer", "https://www.bilibili.com/"},
         };
+
         if (params.empty()) {
-            auto rep = cpr::Get(
-                cpr::Url{ url },
-                header
-            );
-            return std::make_tuple((int)rep.error.code, rep.text); 
+            auto rep = wgt::Get(url, header);
+            return std::make_tuple((int)rep.error_code, rep.text);
         } else {
-            auto rep = cpr::Get(
-                cpr::Url{ url + "?" + biliapi::util::Json2UrlEncode(params) },
-                header
-            );
-            return std::make_tuple((int)rep.error.code, rep.text);    
+            auto rep = wgt::Get(url + "?" + biliapi::util::Json2UrlEncode(params), header);
+            return std::make_tuple((int)rep.error_code, rep.text);
         }
     }
 
@@ -145,9 +147,19 @@ namespace biliapi {
         return ret;
     }
 
-    LiveInfoPtr GetLiveInfo(uint64_t room_id) {
-        auto params = nlohmann::json{ {"room_id", room_id} };
-        auto [code, ret] = GetInfo<LiveInfo>("https://api.live.bilibili.com/room/v1/Room/get_info", params, Get);
+    MasterInfoPtr GetMasterInfo(uint64_t uid) {
+        auto params = nlohmann::json{ {"mid", uid} };
+        auto [code, ret] = GetInfo<MasterInfo>("https://api.live.bilibili.com/live_user/v1/Master/info", params, Get);
+        if (code) {
+            // TODO: handle error
+            return nullptr;
+        }
+        return ret;
+    }
+
+    LiveRoomInfoPtr GetLiveRoomInfo(uint64_t mid) {
+        auto params = nlohmann::json{ {"mid", mid} };
+        auto [code, ret] = GetInfo<LiveRoomInfo>("https://api.live.bilibili.com/room/v1/Room/getRoomInfoOld", params, Get);
         if (code) {
             // TODO: handle error
             return nullptr;
@@ -156,7 +168,7 @@ namespace biliapi {
     }
 
     LiveStreamInfoPtr GetLiveStreamInfo(uint64_t cid) {
-        auto params = nlohmann::json{ {"cid", cid} };
+        auto params = nlohmann::json{ {"cid", cid}, {"platform", "h5"} };
         auto [code, ret] = GetInfo<LiveStreamInfo>("https://api.live.bilibili.com/room/v1/Room/playUrl", params, Get);
         if (code) {
             // TODO: handle error
@@ -219,17 +231,16 @@ namespace biliapi {
         }
 
         std::tuple<int, std::string> Get(const std::string& url,  nlohmann::json& params) {
-            const auto header = cpr::Header {
+            const auto header = wgt::Header {
                 {"User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36"},
                 {"Referer", "https://www.bilibili.com/"},
                 {"Cookie", "buvid3=" + buvid3}
             };
-            Sign(params);
-            auto rep = cpr::Get(
-                cpr::Url{ url + "?" + biliapi::util::Json2UrlEncode(params) },
+            Sign(params);            auto rep = wgt::Get(
+                url + "?" + biliapi::util::Json2UrlEncode(params),
                 header
             );
-            return std::make_tuple((int)rep.error.code, rep.text);
+            return std::make_tuple((int)rep.error_code, rep.text);
         }
     }
 
@@ -272,10 +283,30 @@ namespace biliapi {
     }
 
     namespace util {
+        std::string ToHex(unsigned char c) {
+            std::ostringstream oss;
+            oss << std::hex << std::uppercase << std::setw(2) << std::setfill('0') << static_cast<int>(c);
+            return oss.str();
+        }
+
+        std::string urlEncode(const std::string &value) {
+            std::ostringstream oss;
+            for (char c : value) {
+                if (isalnum(static_cast<unsigned char>(c)) || c == '-' || c == '_' || c == '.' || c == '~') {
+                    oss << c;
+                } else if (c == ' ') {
+                    oss << '+';
+                } else {
+                    oss << '%' << ToHex(static_cast<unsigned char>(c));
+                }
+            }
+            return oss.str();
+        }
+
         std::string Json2UrlEncode(const nlohmann::json &Json) {
             std::string encode_str;
             for (const auto &[key, value]: Json.items()) {
-                encode_str.append(key).append("=").append(cpr::util::urlEncode(value.is_string() ? value.get<std::string>() : to_string(value))).append("&");
+                encode_str.append(key).append("=").append(urlEncode(value.is_string() ? value.get<std::string>() : to_string(value))).append("&");
             }
 
             // remove the last '&'
@@ -283,20 +314,48 @@ namespace biliapi {
             return encode_str;
         }
 
-        std::string GetMd5Hex(const std::string &Input_str) {
-            CryptoPP::Weak1::MD5 hash;
-            std::string md5_hex;
+       std::string GetMd5Hex(const std::string &input_str) {
+            HCRYPTPROV hProv = 0;
+            HCRYPTHASH hHash = 0;
+            BYTE hash[16];
+            DWORD hash_len = 16;
+            std::ostringstream oss;
 
-            CryptoPP::StringSource ss(Input_str, true,
-                new CryptoPP::HashFilter(hash,
-                    new CryptoPP::HexEncoder(
-                        new CryptoPP::StringSink(md5_hex)
-                    )
-                )
-            );
+            // Initialize the cryptographic provider
+            if (!CryptAcquireContext(&hProv, NULL, NULL, PROV_RSA_FULL, CRYPT_VERIFYCONTEXT)) {
+                throw std::runtime_error("CryptAcquireContext failed");
+            }
 
-            std::ranges::for_each(md5_hex, [](char &x) { x = static_cast<char>(std::tolower(static_cast<unsigned char>(x))); });
-            return md5_hex;
+            // Create the hash object
+            if (!CryptCreateHash(hProv, CALG_MD5, 0, 0, &hHash)) {
+                CryptReleaseContext(hProv, 0);
+                throw std::runtime_error("CryptCreateHash failed");
+            }
+
+            // Hash the input string
+            if (!CryptHashData(hHash, reinterpret_cast<const BYTE*>(input_str.c_str()), input_str.length(), 0)) {
+                CryptDestroyHash(hHash);
+                CryptReleaseContext(hProv, 0);
+                throw std::runtime_error("CryptHashData failed");
+            }
+
+            // Get the hash value
+            if (!CryptGetHashParam(hHash, HP_HASHVAL, hash, &hash_len, 0)) {
+                CryptDestroyHash(hHash);
+                CryptReleaseContext(hProv, 0);
+                throw std::runtime_error("CryptGetHashParam failed");
+            }
+
+            // Convert the hash value to a hexadecimal string
+            for (DWORD i = 0; i < hash_len; ++i) {
+                oss << std::hex << std::setw(2) << std::setfill('0') << static_cast<int>(hash[i]);
+            }
+
+            // Clean up
+            CryptDestroyHash(hHash);
+            CryptReleaseContext(hProv, 0);
+
+            return oss.str();
         }
 
         std::string RemoveKeywordTag(const std::string& input) {

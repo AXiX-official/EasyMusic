@@ -3,12 +3,11 @@
 #include <array>
 #include <codecvt>
 #include <locale>
-#include <Windows.h>
-#include <cpr/cpr.h>
+#include <windows.h>
 #define CRYPTOPP_ENABLE_NAMESPACE_WEAK 1
-#include <cryptopp/md5.h>
-#include <cryptopp/hex.h>
 #include <nlohmann/json.hpp>
+#include <wincrypt.h>
+#include "../winget.hpp"
 
 namespace biliapi {
 
@@ -83,19 +82,25 @@ namespace biliapi {
     using BasicVideoInfoPtr = std::shared_ptr<BasicVideoInfo>;
     void from_json(const nlohmann::json& j, BasicVideoInfo& basicvideoinfo_);
 
-    struct LiveInfo {
-        int code;
+    struct MasterInfo {
         uint64_t uid;
-        uint64_t room_id;
-        uint32_t attention;
-        uint32_t online;
-        int live_status;
-        std::string background;
-        std::string title;
-        std::string user_cover;
+        std::string uname;
+        std::string face;
+        std::string desc;
     };
-    using LiveInfoPtr = std::shared_ptr<LiveInfo>;
-    void from_json(const nlohmann::json& j, LiveInfo& liveinfo_);
+    using MasterInfoPtr = std::shared_ptr<MasterInfo>;
+    void from_json(const nlohmann::json& j, MasterInfo& masterinfo_);
+
+    struct LiveRoomInfo {
+        int code;
+        int live_status;
+        uint64_t room_id;
+        std::string title;
+        std::string cover;
+
+    };
+    using LiveRoomInfoPtr = std::shared_ptr<LiveRoomInfo>;
+    void from_json(const nlohmann::json& j, LiveRoomInfo& liveroominfo_);
 
     struct LiveStreamInfo {
         int code;
@@ -161,7 +166,9 @@ namespace biliapi {
      */
     BasicVideoInfoPtr GetBasicVideoInfo(const std::string& bvid);
 
-    LiveInfoPtr GetLiveInfo(uint64_t room_id);
+    MasterInfoPtr GetMasterInfo(uint64_t uid);
+
+    LiveRoomInfoPtr GetLiveRoomInfo(uint64_t mid);
 
     LiveStreamInfoPtr GetLiveStreamInfo(uint64_t cid);
 
@@ -257,6 +264,10 @@ namespace biliapi {
     }
 
     namespace util {
+        std::string ToHex(unsigned char c);
+
+        std::string urlEncode(const std::string &value);
+
         /**
          * @brief 从Json编码Url参数字符串
          * 

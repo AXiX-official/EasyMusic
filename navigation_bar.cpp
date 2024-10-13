@@ -52,7 +52,7 @@ int LoadLmenu(HINSTANCE hInstance,HWND hwnd){
 	MenuItemList[1].childItem = MainIndexList;
 
 	addMainIndexItem(L"发现音乐");
-	addMainIndexItem(L"博客");
+	addMainIndexItem(L"直播");
 	addMainIndexItem(L"视频");
 	addMainIndexItem(L"关注");
 	addMainIndexItem(L"私人FM");

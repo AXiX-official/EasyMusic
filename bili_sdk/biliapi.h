@@ -63,6 +63,48 @@ namespace biliapi {
     using VideoInfoPtr = std::shared_ptr<VideoInfo>;
     void from_json(const nlohmann::json& j, VideoInfo& videoinfo_);
 
+    struct Owner {
+        uint64_t mid;
+        std::string name;
+        std::string face;
+    };
+    void from_json(const nlohmann::json& j, Owner& owner_);
+
+    struct BasicVideoInfo {
+        int code;
+        std::string bvid;
+        uint64_t aid;
+        uint32_t videos;
+        std::string pic;
+        std::string title;
+        std::string desc;
+        Owner owner;
+    };
+    using BasicVideoInfoPtr = std::shared_ptr<BasicVideoInfo>;
+    void from_json(const nlohmann::json& j, BasicVideoInfo& basicvideoinfo_);
+
+    struct LiveInfo {
+        int code;
+        uint64_t uid;
+        uint64_t room_id;
+        uint32_t attention;
+        uint32_t online;
+        int live_status;
+        std::string background;
+        std::string title;
+        std::string user_cover;
+    };
+    using LiveInfoPtr = std::shared_ptr<LiveInfo>;
+    void from_json(const nlohmann::json& j, LiveInfo& liveinfo_);
+
+    struct LiveStreamInfo {
+        int code;
+        std::string url;
+    };
+    using LiveStreamInfoPtr = std::shared_ptr<LiveStreamInfo>;
+    void from_json(const nlohmann::json& j, LiveStreamInfo& livestreaminfo_);
+    
+
     /**
      * @brief 初始化BiliAPI
      *
@@ -111,6 +153,17 @@ namespace biliapi {
      */
     //DashInfoPtr GetDashInfo(const std::string& bvid, uint64_t cid);
     VideoInfoPtr GetVideoInfo(const std::string& bvid, uint64_t cid);
+
+    /**
+     * @brief 获取基本视频信息
+     *
+     * 从BV号获取基本视频信息
+     */
+    BasicVideoInfoPtr GetBasicVideoInfo(const std::string& bvid);
+
+    LiveInfoPtr GetLiveInfo(uint64_t room_id);
+
+    LiveStreamInfoPtr GetLiveStreamInfo(uint64_t cid);
 
     namespace wbi {
         inline std::string buvid3;

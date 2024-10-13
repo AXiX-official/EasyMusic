@@ -21,3 +21,51 @@ std::string URLEncode(const std::wstring& originalText)
     }
     return std::move(ret);
 }
+
+HBITMAP LoadJPGAsBitmap(const std::string& data) {
+    ULONG_PTR gdiplusToken;
+    Gdiplus::GdiplusStartupInput gdiplusStartupInput;
+    Gdiplus::GdiplusStartup(&gdiplusToken, &gdiplusStartupInput, NULL);
+
+    HGLOBAL hGlobal = GlobalAlloc(GMEM_MOVEABLE, data.size());
+    if (!hGlobal) {
+        Gdiplus::GdiplusShutdown(gdiplusToken);
+        return nullptr;
+    }
+
+    void* pData = GlobalLock(hGlobal);
+    if (!pData) {
+        GlobalFree(hGlobal);
+        Gdiplus::GdiplusShutdown(gdiplusToken);
+        return nullptr;
+    }
+
+    memcpy(pData, data.data(), data.size());
+    GlobalUnlock(hGlobal);
+
+    IStream* pStream = nullptr;
+    if (CreateStreamOnHGlobal(hGlobal, TRUE, &pStream) != S_OK) {
+        GlobalFree(hGlobal);
+        Gdiplus::GdiplusShutdown(gdiplusToken);
+        return nullptr;
+    }
+
+    Gdiplus::Bitmap* bitmap = Gdiplus::Bitmap::FromStream(pStream);
+    HBITMAP hBitmap = NULL;
+    if (bitmap && bitmap->GetLastStatus() == Gdiplus::Ok) {
+        bitmap->GetHBITMAP(Gdiplus::Color(0, 0, 0), &hBitmap);
+    }
+
+    if (pStream) {
+        pStream->Release();
+    }
+    if (hGlobal) {
+        GlobalFree(hGlobal);
+    }
+    if (bitmap) {
+        delete bitmap;
+    }
+    
+    Gdiplus::GdiplusShutdown(gdiplusToken);
+    return hBitmap;
+}

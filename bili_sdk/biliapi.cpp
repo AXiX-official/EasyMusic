@@ -46,6 +46,41 @@ namespace biliapi {
         videoinfo_.durlInfos = data["durl"].get<DurlInfos>();
     }
 
+    void from_json(const nlohmann::json& j, Owner& owner_) {
+        owner_.mid = j["mid"].get<uint64_t>();
+        owner_.name = j["name"].get<std::string>();
+        owner_.face = j["face"].get<std::string>();
+    }
+
+    void from_json(const nlohmann::json& j, BasicVideoInfo& basicvideoinfo_) {
+        basicvideoinfo_.code = j["code"].get<int>();
+        auto data = j["data"];
+        basicvideoinfo_.aid = data["aid"].get<uint64_t>();
+        basicvideoinfo_.videos = data["videos"].get<uint32_t>();
+        basicvideoinfo_.pic = data["pic"].get<std::string>();
+        basicvideoinfo_.title = data["title"].get<std::string>();
+        basicvideoinfo_.desc = data["desc"].get<std::string>();
+        basicvideoinfo_.owner = data["owner"].get<Owner>();
+    }
+
+    void from_json(const nlohmann::json& j, LiveInfo& liveinfo_) {
+        liveinfo_.code = j["code"].get<int>();
+        auto data = j["data"];
+        liveinfo_.uid = data["uid"].get<uint64_t>();
+        liveinfo_.room_id = data["room_id"].get<uint64_t>();
+        liveinfo_.attention = data["attention"].get<uint32_t>();
+        liveinfo_.online = data["online"].get<uint32_t>();
+        liveinfo_.live_status = data["live_status"].get<int>();
+        liveinfo_.background = data["background"].get<std::string>();
+        liveinfo_.title = data["title"].get<std::string>();
+        liveinfo_.user_cover = data["user_cover"].get<std::string>();
+    }
+
+    void from_json(const nlohmann::json& j, LiveStreamInfo& livestreaminfo_) {
+        livestreaminfo_.code = j["code"].get<int>();
+        livestreaminfo_.url = j["data"]["durl"][0]["url"].get<std::string>();
+    }
+
     void Init() {
         wbi::InitWBI();
     }
@@ -93,6 +128,36 @@ namespace biliapi {
             {"platform", "html5"}
         };
         auto [code, ret] = GetInfo<VideoInfo>("https://api.bilibili.com/x/player/wbi/playurl", params, biliapi::wbi::Get);
+        if (code) {
+            // TODO: handle error
+            return nullptr;
+        }
+        return ret;
+    }
+
+    BasicVideoInfoPtr GetBasicVideoInfo(const std::string& bvid) {
+        auto params = nlohmann::json{ {"bvid", bvid} };
+        auto [code, ret] = GetInfo<BasicVideoInfo>("https://api.bilibili.com/x/web-interface/view", params, biliapi::wbi::Get);
+        if (code) {
+            // TODO: handle error
+            return nullptr;
+        }
+        return ret;
+    }
+
+    LiveInfoPtr GetLiveInfo(uint64_t room_id) {
+        auto params = nlohmann::json{ {"room_id", room_id} };
+        auto [code, ret] = GetInfo<LiveInfo>("https://api.live.bilibili.com/room/v1/Room/get_info", params, Get);
+        if (code) {
+            // TODO: handle error
+            return nullptr;
+        }
+        return ret;
+    }
+
+    LiveStreamInfoPtr GetLiveStreamInfo(uint64_t cid) {
+        auto params = nlohmann::json{ {"cid", cid} };
+        auto [code, ret] = GetInfo<LiveStreamInfo>("https://api.live.bilibili.com/room/v1/Room/playUrl", params, Get);
         if (code) {
             // TODO: handle error
             return nullptr;

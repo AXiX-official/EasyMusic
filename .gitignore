@@ -3,5 +3,5 @@ out
 build
 .vscode/
 .xmake/
-.test/
-.exclude/
+test/
+exclude/

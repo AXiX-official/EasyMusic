@@ -3,8 +3,6 @@
 #include "myhead.h"
 #include <commctrl.h>
 
-#include "apiservice.h"
-
 std::map<int,SearchItemInfo__struct> SearchItemInfo;
 
 void ToSearchMusic(std::wstring keyword){
@@ -28,7 +26,7 @@ void ToSearchMusic(std::wstring keyword){
 	GetWindowRect(HWNDM[H_SearchResultPage], &SearchResultPageRect);
 	int height = SearchResultPageRect.bottom - SearchResultPageRect.top;
 	int width = SearchResultPageRect.right - SearchResultPageRect.left;
-	auto[code, songresult] = apiservice::SearchSong(keyword);
+	auto[code, songresult] = biliapi::search::SearchVideo(keyword);
 	if (code)
 	{
 		//TODO: exit
@@ -38,31 +36,33 @@ void ToSearchMusic(std::wstring keyword){
 		//TODO: exit
 	}
 
-	for (auto i = 0; i < songresult->songs.size(); ++i)
+	for (auto i = 0; i < songresult->videos.size(); ++i)
 	{
-		auto& song = songresult->songs[i];
+		auto& song = songresult->videos[i];
 		SearchItemInfo[i].itemRect.left = padding;
 		SearchItemInfo[i].itemRect.top = padding + DPI(124) + i * DPI(34);
 		SearchItemInfo[i].itemRect.right = width - padding;
 		SearchItemInfo[i].itemRect.bottom = padding + DPI(158) + i * DPI(34);
 
 		SearchItemInfo[i].id = i + 1;
-		SearchItemInfo[i].title = utf8_to_utf16le(song.name);
-		SearchItemInfo[i].songId = song.id;
-		SearchItemInfo[i].artist = utf8_to_utf16le(song.artists[0].name);
-		SearchItemInfo[i].album = utf8_to_utf16le(song.album.name);
-
-		int mm = 0;
+		SearchItemInfo[i].title = utf8_to_utf16le(song.title);
+		//SearchItemInfo[i].aid = song.aid;
+		SearchItemInfo[i].bvid = song.bvid;
+		SearchItemInfo[i].artist = utf8_to_utf16le(song.author.name);
+		SearchItemInfo[i].album = utf8_to_utf16le(TEXT("未知专辑"));
+		SearchItemInfo[i].length = song.duration;
+		SearchItemInfo[i].heat = song.play;
+		/*int mm = 0;
 		int ss;
 		int duration = song.duration / 1000;
 		while (duration > 59) {
 			duration -= 60;
 			mm++;
 		}
-		ss = duration;
-		SearchItemInfo[i].length = std::format("{}{}:{}{}", (mm < 10 ? "0" : ""), mm, (ss < 10 ? "0" : ""), ss);
+		ss = duration;*/
+		//SearchItemInfo[i].length = std::format("{}{}:{}{}", (mm < 10 ? "0" : ""), mm, (ss < 10 ? "0" : ""), ss);
 	}
-	SearchResultPage.itemNum = songresult->songs.size();
+	SearchResultPage.itemNum = songresult->videos.size();
 
 	for(int i = 0;i<SearchItemInfo.size();i++){
 		if(i>30){
@@ -79,7 +79,7 @@ void ToSearchMusic(std::wstring keyword){
 		}
 		
 		
-		//cout<<"test:"<<SearchItemInfo[i].id<<SearchItemInfo[i].title<<SearchItemInfo[i].songId<<SearchItemInfo[i].artist<<i<<endl;
+		//cout<<"test:"<<SearchItemInfo[i].id<<SearchItemInfo[i].title<<SearchItemInfo[i].aid<<SearchItemInfo[i].artist<<i<<endl;
 	}
 	InvalidateRect(HWNDM[H_SearchResultPage], NULL, TRUE);
 	//cout<<1;

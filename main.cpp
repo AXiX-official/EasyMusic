@@ -41,8 +41,11 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	LoadLmenu(hInstance,hwnd);
 	
 	UpdateWindow(hwnd);
+
+	biliapi::Init();
+	HRESULT hr = CPlayer::CreateInstance(hwnd, hwnd, &g_pPlayer); 
 	
-	//player.SetMusic(2013478175);
+	//player.SetMusic(458250398);
 
 	//消息循环
 	MSG msg;

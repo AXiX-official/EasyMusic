@@ -13,12 +13,16 @@
 #include <string>
 #include <windef.h>
 #include <dwmapi.h>
-#include <mmsystem.h>
+//#include <mmsystem.h>
 #include <wininet.h>
 
 #include "utils.h"
-#include "player_service.h"
+//#include "player_service.h"
+#include "test/media/player.h"
 #include "res/resource.h"
+#include "bili_sdk/biliapi.h"
+
+inline CPlayer     *g_pPlayer = NULL;   
 
 //主窗口事件
 LRESULT CALLBACK WndProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM lParam);
@@ -137,7 +141,8 @@ struct image
 //正在播放类
 class Player{
 	public:
-		int id;
+		//int id;
+		std::string bvid;
 		std::u16string name;
 		std::u16string artist;
 		std::string album;
@@ -155,7 +160,7 @@ class Player{
 
 		int newVolume;
 		int theVolumeBeforeMute;
-		void SetMusic(int id);
+		void SetMusic(std::string& bvid);
 		void ProgressLoop();
 
 		void Play();
@@ -172,7 +177,7 @@ struct SearchResultPage_struct{
 	std::wstring keyword;
 	int PlayALL = 0;
 	int DownloadALL = 0;
-	int itemNum = 0;
+	size_t itemNum = 0;
 };
 struct SearchItemWidth_struct{
 	int empty = DPI(40);
@@ -189,7 +194,8 @@ struct SearchItemWidth_struct{
 struct SearchItemInfo__struct{
 	HWND hwnd;
 	long long id;
-	int songId;
+	//uint64_t aid;
+	std::string bvid;
 	int mouseHover = 0;
 	int checked = 0;
 	int isLove = 0;

@@ -32,9 +32,21 @@ PlayingSetMouseState_struct PlayingSetMouseState;
 SearchResultPage_struct SearchResultPage;
 SearchItemWidth_struct SearchItemWidth;
 
+void OnPlayerEvent(HWND hwnd, WPARAM pUnkPtr)
+{
+    HRESULT hr = g_pPlayer->HandleEvent(pUnkPtr);
+    if (FAILED(hr))
+    {
+       	MessageBoxW(NULL, L"An error occurred.", L"Error", MB_OK);
+    }
+}
+
 //主窗口事件
 LRESULT CALLBACK WndProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM lParam) {
 	switch(Message) {
+		case WM_APP_PLAYER_EVENT:
+			OnPlayerEvent(hwnd, wParam);
+			break;
 		case WM_GETMINMAXINFO:
 			{
 				MINMAXINFO* pMMI = (MINMAXINFO*)lParam;
@@ -2347,7 +2359,8 @@ LRESULT CALLBACK SearchItemInfoProc(HWND hwnd, UINT Message, WPARAM wParam, LPAR
 							break;
 						case 8:
 							//热度还没做好
-							DrawTextA(hdc,"----------",-1,&TextRc,DT_VCENTER|DT_SINGLELINE);
+							//DrawTextA(hdc,"----------",-1,&TextRc,DT_VCENTER|DT_SINGLELINE);
+							DrawTextA(hdc,std::to_string(SearchItemInfo[ctrlId-1].heat).c_str(),-1,&TextRc,DT_VCENTER|DT_SINGLELINE);
 							break;
 						default:
 							//TODO
@@ -2366,9 +2379,10 @@ LRESULT CALLBACK SearchItemInfoProc(HWND hwnd, UINT Message, WPARAM wParam, LPAR
 			break;
 		case WM_LBUTTONDBLCLK:{
 			int ctrlId = GetDlgCtrlID(hwnd);
-			player.SetMusic(SearchItemInfo[ctrlId-1].songId);
+			//MessageBoxW(NULL,biliapi::util::s2ws(SearchItemInfo[ctrlId-1].bvid).c_str(),L"提示",MB_OK);
+			player.SetMusic(SearchItemInfo[ctrlId-1].bvid);
 			player.Play();
-			std::cout<<ctrlId<<":"<<SearchItemInfo[ctrlId-1].songId<<std::endl;
+			//std::cout<<ctrlId<<":"<<SearchItemInfo[ctrlId-1].aid<<std::endl;
 			break;
 			}
 		case WM_DESTROY: {

@@ -12,23 +12,26 @@ add_rules("mode.debug", "mode.release")
 
 set_encodings("source:utf-8")
 
-add_requires("stb", "cpr", "nlohmann_json")
+add_requires("stb", "cpr", "nlohmann_json", "cryptopp", "cpp-httplib", "openssl3")
 
-if is_mode("release") and is_plat("windows") then
+if is_mode("release") then
     add_requires("vc-ltl5")
 end
 
 target("EasyMusic")
     set_kind("binary")
-    add_files("*.cpp")
-    add_files("tooltip/*.cpp")
-    add_files("res/resource.rc")
+    add_files(
+        "*.cpp",
+        "tooltip/*.cpp",
+        "res/resource.rc",
+        "bili_sdk/biliapi.cpp",
+        "test/media/*.cpp",
+        "test/media/*.rc"
+    )
 
-    if is_plat("windows") then
-        add_syslinks("gdi32", "dwmapi")
-    end
+    add_syslinks("gdi32", "dwmapi", "mf", "mfuuid", "mfplat", "user32", "ole32", "strmiids", "shlwapi")
 
-    add_packages("stb", "cpr", "nlohmann_json")
+    add_packages("stb", "cpr", "nlohmann_json", "cryptopp")
     if is_mode("release") and is_plat("windows") then
         add_packages("vc-ltl5")
     end

@@ -1,7 +1,4 @@
-﻿.vs
-out
-build
-.vscode/
-.xmake/
-test/
-exclude/
+﻿.vscode/
+src/.xmake/
+src/test/
+src/build

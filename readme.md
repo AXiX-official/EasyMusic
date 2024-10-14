@@ -9,3 +9,8 @@
 窗口效果：[dwmapi](https://learn.microsoft.com/en-us/windows/win32/api/dwmapi/)  
 绘图设备：[GDI+](https://learn.microsoft.com/en-us/windows/win32/gdiplus/-gdiplus-gdi-start)  
 MD5计算：[wincrypt](https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/)
+
+
+# 其他库
+
+Json解析：[nlohmann/json](https://github.com/nlohmann/json)

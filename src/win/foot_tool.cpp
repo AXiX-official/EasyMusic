@@ -1,5 +1,6 @@
-#include "myhead.h"
-
+#include "win_proc.h"
+#include "../myhead.h"
+#include <dwmapi.h>
 
 int Loadfoot(HINSTANCE hInstance,HWND hwnd){
 	RECT Mainrect;

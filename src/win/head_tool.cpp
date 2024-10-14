@@ -1,9 +1,10 @@
 #include <windows.h>
 #include <winuser.h>
-#include "myhead.h"
+#include "win_proc.h"
+#include "../myhead.h"
 #include <commctrl.h>
-#include "bili_sdk/biliapi.h"
-#include "util/encoding.hpp"
+#include "../bili_sdk/biliapi.h"
+#include "../util/encoding.hpp"
 
 std::map<int,SearchItemInfo__struct> SearchItemInfo;
 

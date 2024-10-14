@@ -1,10 +1,10 @@
-#include "myhead.h"
+#include "win_proc.h"
 
 #define STB_IMAGE_IMPLEMENTATION
 #include <stb_image.h>
 #include "tooltip/tooltip.h"
-#include "player/player.h"
-#include "util/encoding.hpp"
+#include "../player/player.h"
+#include "../util/encoding.hpp"
 Tooltip tooltip;
 
 struct mouseState

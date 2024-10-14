@@ -23,7 +23,8 @@ target("MoMo")
     set_kind("binary")
     add_files(
         "*.cpp",
-        "tooltip/*.cpp",
+        "win/*.cpp",
+        "win/tooltip/*.cpp",
         "res/*.rc",
         "bili_sdk/biliapi.cpp",
         "player/*.cpp"

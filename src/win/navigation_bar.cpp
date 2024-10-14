@@ -1,4 +1,7 @@
-#include "myhead.h"
+#include "win_proc.h"
+#include "../myhead.h"
+#include <map>
+#include <string>
 
 std::map<int,MainIndexBTN> MainIndexList;
 

@@ -1,7 +1,19 @@
-#include "myhead.h"
+#pragma once
 
+#include <windows.h>
 
-int init_wc_Class(HINSTANCE hInstance){
+#include "win_proc.h"
+
+//检测窗口类是否注册成功
+static int cheackClass(WNDCLASSEX wc){
+	if(!RegisterClassEx(&wc)) {
+		MessageBoxW(NULL, L"窗口类注册失败!",L"错误!",MB_ICONEXCLAMATION|MB_OK);
+		PostQuitMessage(0);
+	}
+	return 0;
+};
+
+inline int init_wc_Class(HINSTANCE hInstance){
 	//主窗口类
 	WNDCLASSEX Mainwin;
 	memset(&Mainwin,0,sizeof(Mainwin));

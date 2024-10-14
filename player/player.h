@@ -1,113 +1,43 @@
 #pragma once
 
-#include <new>
-#include <windows.h>
-#include <shobjidl.h> 
-#include <shlwapi.h>
-#include <assert.h>
-#include <strsafe.h>
 #include <string>
+#include "cplayer.h"
 
-// Media Foundation headers
-#include <mfapi.h>
-#include <mfidl.h>
-#include <mferror.h>
-#include <evr.h>
+class Player{
+	public:
+		//int id;
+		std::string bvid;
+		std::u16string name;
+		std::u16string artist;
+		std::string album;
+		//std::string albumPic;
+		HBITMAP albumPic;
+		std::string url;
+		std::string cover;
+		std::string lrc;
+		std::string totalTime_str;
+		std::string position_str;
 
-#include "../res/resource.h"
+		long totalTime;
+		long position;
+		int time;
+		int playing;
 
-template <class T> void SafeRelease(T **ppT)
-{
-    if (*ppT)
-    {
-        (*ppT)->Release();
-        *ppT = NULL;
-    }
-}
+		float newVolume;
+		float theVolumeBeforeMute;
+		void SetMusic(std::string& bvid);
+		//void SetLive(uint64_t cid);
+		void ProgressLoop();
 
-const UINT WM_APP_PLAYER_EVENT = WM_APP + 1;   
+		void Play();
+		void Pause();
+		void PlayFromPosition(long position);
+		void setVolume(float Vnum);
 
-    // WPARAM = IMFMediaEvent*, WPARAM = MediaEventType
+		float getVolume();
+		void UpdateTotalTime();
+		void UpdatePosition();
+}; 
 
-enum PlayerState
-{
-    Closed = 0,     // No session.
-    Ready,          // Session was created, ready to open a file. 
-    OpenPending,    // Session is opening a file.
-    Started,        // Session is playing a file.
-    Paused,         // Session is paused.
-    Stopped,        // Session is stopped (ready to play). 
-    Closing         // Application has closed the session, but is waiting for MESessionClosed.
-};
-
-class CPlayer : public IMFAsyncCallback
-{
-public:
-    static HRESULT CreateInstance(HWND hVideo, HWND hEvent, CPlayer **ppPlayer);
-
-    // IUnknown methods
-    STDMETHODIMP QueryInterface(REFIID iid, void** ppv);
-    STDMETHODIMP_(ULONG) AddRef();
-    STDMETHODIMP_(ULONG) Release();
-
-    // IMFAsyncCallback methods
-    STDMETHODIMP  GetParameters(DWORD*, DWORD*)
-    {
-        // Implementation of this method is optional.
-        return E_NOTIMPL;
-    }
-    STDMETHODIMP  Invoke(IMFAsyncResult* pAsyncResult);
-
-    // Playback
-    HRESULT       OpenURL(const std::wstring& sURL, bool loop = false);
-    HRESULT       Play();
-    HRESULT       Pause();
-    HRESULT       Stop();
-    HRESULT       Shutdown();
-    HRESULT       HandleEvent(UINT_PTR pUnkPtr);
-    PlayerState   GetState() const { return m_state; }
-    uint64_t      GetTotalTime();
-    uint64_t      GetCurrentPosition();
-    bool          IsPlaying();
-    float         GetVolume();
-    void          SetVolume(float volume);
-    HRESULT       SetPosition(const MFTIME &hnsPosition);
-    BOOL          HasVideo() const { return (m_pVideoDisplay != NULL);  }
-
-protected:
-    
-    // Constructor is private. Use static CreateInstance method to instantiate.
-    CPlayer(HWND hVideo, HWND hEvent);
-
-    // Destructor is private. Caller should call Release.
-    virtual ~CPlayer(); 
-
-    HRESULT Initialize();
-    HRESULT CreateSession();
-    HRESULT CloseSession();
-    HRESULT StartPlayback();
-
-    // Media event handlers
-    virtual HRESULT OnTopologyStatus(IMFMediaEvent *pEvent);
-    virtual HRESULT OnPresentationEnded(IMFMediaEvent *pEvent);
-    virtual HRESULT OnNewPresentation(IMFMediaEvent *pEvent);
-
-    // Override to handle additional session events.
-    virtual HRESULT OnSessionEvent(IMFMediaEvent*, MediaEventType) 
-    { 
-        return S_OK; 
-    }
-
-protected:
-    long                    m_nRefCount;        // Reference count.
-
-    IMFMediaSession         *m_pSession;
-    IMFMediaSource          *m_pSource;
-    IMFVideoDisplayControl  *m_pVideoDisplay;
-
-    HWND                    m_hwndVideo;        // Video window.
-    HWND                    m_hwndEvent;        // App window to receive events.
-    PlayerState             m_state;            // Current state of the media session.
-    HANDLE                  m_hCloseEvent;      // Event to wait on while closing.
-    BOOL                    m_bLoop;            // Loop flag.
-};
+extern Player player;
+extern CPlayer *g_pPlayer;  

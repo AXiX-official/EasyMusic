@@ -3,6 +3,8 @@
 #define STB_IMAGE_IMPLEMENTATION
 #include <stb_image.h>
 #include "tooltip/tooltip.h"
+#include "player/player.h"
+#include "util/encoding.hpp"
 Tooltip tooltip;
 
 struct mouseState
@@ -1467,7 +1469,7 @@ LRESULT CALLBACK PlayingControlProc(HWND hwnd, UINT Message, WPARAM wParam, LPAR
 				}
 				ss=newPosition;
 				std::wstring tooltipcontext = (mm<10?L"0":L"") + std::to_wstring(mm)+L":" + (ss<10?L"0":L"") + std::to_wstring(ss);*/
-				std::wstring tooltipcontext = s2ws(Second2WString(newPosition));
+				std::wstring tooltipcontext = util::s2ws(util::Second2WString(newPosition));
 				POINT pt;
 				GetCursorPos(&pt);
 				tooltip.Show_(tooltipcontext,pt.x,pt.y);
@@ -1907,8 +1909,8 @@ LRESULT CALLBACK PlayingSetProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM l
 						player.setVolume(player.theVolumeBeforeMute);
 					}else{
 						player.theVolumeBeforeMute=player.getVolume();
-						player.newVolume = 0;
-						player.setVolume(0);
+						player.newVolume = 0.0;
+						player.setVolume(0.0);
 					}
 					InvalidateRect(HWNDM[H_PlayingSet_m], NULL, TRUE);
 					InvalidateRect(HWNDM[H_VolumePanel], NULL, TRUE);
@@ -2001,9 +2003,9 @@ LRESULT CALLBACK VolumePanelProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM 
 					if(yPos>padding-gap&&yPos<height-padding+gap){
 						//cout<<1<<endl;
 						if(wParam==MK_LBUTTON){
-							int tempV = 1000*(height-yPos-padding)/((height-padding*2)*1.0);
-							if(tempV>1000){
-								tempV=1000;
+							float tempV = (height-yPos-padding)/((height-padding*2)*1.0);
+							if(tempV > 1.0){
+								tempV = 1.0;
 							}
 							if(tempV<=0){
 								tempV = 0;
@@ -2012,7 +2014,7 @@ LRESULT CALLBACK VolumePanelProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM 
 								InvalidateRect(HWNDM[H_PlayingSet_m], NULL, TRUE);
 							}
 							//cout<<player.newVolume<<","<<tempV<<endl;
-							if(player.newVolume==0&&tempV>0){
+							if(player.newVolume <= 0.001 && tempV > 0.0){
 								InvalidateRect(HWNDM[H_PlayingSet_m], NULL, TRUE);
 							}
 							player.newVolume = tempV;
@@ -2408,7 +2410,7 @@ LRESULT CALLBACK SearchItemInfoProc(HWND hwnd, UINT Message, WPARAM wParam, LPAR
 			break;
 		case WM_LBUTTONDBLCLK:{
 			int ctrlId = GetDlgCtrlID(hwnd);
-			//MessageBoxW(NULL,s2ws(SearchItemInfo[ctrlId-1].bvid).c_str(),L"提示",MB_OK);
+			//MessageBoxW(NULL,util::s2ws(SearchItemInfo[ctrlId-1].bvid).c_str(),L"提示",MB_OK);
 			player.SetMusic(SearchItemInfo[ctrlId-1].bvid);
 			player.Play();
 			//std::cout<<ctrlId<<":"<<SearchItemInfo[ctrlId-1].aid<<std::endl;

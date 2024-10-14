@@ -4,7 +4,6 @@
 #include <winhttp.h>
 #include <string>
 #include <map>
-#include <vector>
 
 namespace wgt {
     using Header = std::map<std::string, std::string>;
@@ -83,13 +82,13 @@ namespace wgt {
             return { error_code, "WinHttpReceiveResponse failed" };
         }
 
-        std::vector<char> buffer(4096);
+        char buffer[4096];
         DWORD bytesRead;
         std::string response;
 
-        while (WinHttpReadData(hRequest, buffer.data(), buffer.size() - 1, &bytesRead) && bytesRead != 0) {
+        while (WinHttpReadData(hRequest, buffer, sizeof(buffer) - 1, &bytesRead) && bytesRead != 0) {
             buffer[bytesRead] = '\0';
-            response.append(buffer.data(), bytesRead);
+            response.append(buffer, bytesRead);
         }
 
         int error_code = static_cast<int>(GetLastError());

@@ -1,11 +1,12 @@
 #include "myhead.h"
 #include "running_info/running_info.h"
+#include "bili_sdk/biliapi.h"
+#include "player/player.h"
 
 std::wstring appName = L"MoMo";
 std::map<int,HWND> HWNDM;
 std::map<int,HBITMAP> BITM;
 double constDPI = 1;
-Player player;
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow) {
 	SetProcessDPIAware();
 	constDPI = GetScreenScale();

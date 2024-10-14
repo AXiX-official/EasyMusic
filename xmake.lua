@@ -6,6 +6,7 @@ set_allowedplats("windows")
 set_allowedmodes("debug", "release")
 
 set_languages("c++20")
+set_toolchains("msvc")
 
 set_warnings("all")
 add_rules("mode.debug", "mode.release")
@@ -24,10 +25,14 @@ target("MoMo")
         "*.cpp",
         "tooltip/*.cpp",
         "res/*.rc",
-        "util/*.cpp",
         "bili_sdk/biliapi.cpp",
         "player/*.cpp"
     )
+
+    if is_mode("release") then
+        add_cxflags("/O2", "/GL", "/GA", "/Gw", "/Gy", "/MP")
+        add_ldflags("/OPT:REF", "/LTCG")
+    end
 
     add_syslinks(
         "gdi32", "gdiplus", "dwmapi", 
@@ -39,7 +44,7 @@ target("MoMo")
 
     add_packages("stb", "nlohmann_json")
     if is_mode("release") and is_plat("windows") then
-        add_packages("vc-ltl5")
+        add_packages("vc-ltl5", {configs = {min_version = "6.1.7600.0"}})
     end
 
     after_build(function (target)

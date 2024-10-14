@@ -10,16 +10,9 @@
 #include <windowsx.h>
 #include <map>
 #include <winuser.h>
-#include <string>
 #include <windef.h>
 #include <dwmapi.h>
-
-#include "util/utils.h"
-#include "player/player.h"
 #include "res/resource.h"
-#include "bili_sdk/biliapi.h"
-
-inline CPlayer     *g_pPlayer = NULL;   
 
 //主窗口事件
 LRESULT CALLBACK WndProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM lParam);
@@ -122,8 +115,6 @@ struct MainIndexBTN{
 	HENHMETAFILE emf;
 };
 
-
-
 struct MenuItem{
 	HWND hwnd;
 	int height;
@@ -137,42 +128,6 @@ struct image
 	std::string data;
 };
 
-//正在播放类
-class Player{
-	public:
-		//int id;
-		std::string bvid;
-		std::u16string name;
-		std::u16string artist;
-		std::string album;
-		//std::string albumPic;
-		HBITMAP albumPic;
-		std::string url;
-		std::string cover;
-		std::string lrc;
-		std::string totalTime_str;
-		std::string position_str;
-
-		long totalTime;
-		long position;
-		int time;
-		int playing;
-
-		int newVolume;
-		int theVolumeBeforeMute;
-		void SetMusic(std::string& bvid);
-		//void SetLive(uint64_t cid);
-		void ProgressLoop();
-
-		void Play();
-		void Pause();
-		void PlayFromPosition(long position);
-		void setVolume(int Vnum);
-
-		int getVolume();
-		void UpdateTotalTime();
-		void UpdatePosition();
-};
 
 struct SearchResultPage_struct{
 	std::wstring keyword;
@@ -221,7 +176,6 @@ extern std::map<std::string,HBRUSH> myBRUSH;
 extern std::map<int,MenuItem> MenuItemList;
 extern std::map<int,MainIndexBTN> MyMusicItemList;
 extern std::string domainName;
-extern Player player;
 extern SearchResultPage_struct SearchResultPage;
 extern SearchItemWidth_struct SearchItemWidth;
 extern std::map<int,SearchItemInfo__struct> SearchItemInfo;

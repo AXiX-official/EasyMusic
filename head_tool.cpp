@@ -2,6 +2,8 @@
 #include <winuser.h>
 #include "myhead.h"
 #include <commctrl.h>
+#include "bili_sdk/biliapi.h"
+#include "util/encoding.hpp"
 
 std::map<int,SearchItemInfo__struct> SearchItemInfo;
 
@@ -26,15 +28,7 @@ void ToSearchMusic(std::wstring keyword){
 	GetWindowRect(HWNDM[H_SearchResultPage], &SearchResultPageRect);
 	int height = SearchResultPageRect.bottom - SearchResultPageRect.top;
 	int width = SearchResultPageRect.right - SearchResultPageRect.left;
-	auto[code, songresult] = biliapi::search::SearchVideo(keyword);
-	if (code)
-	{
-		//TODO: exit
-	}
-	if (songresult->code != 200)
-	{
-		//TODO: exit
-	}
+	auto[code, songresult] = biliapi::search::SearchVideo(util::ws2s(keyword));
 
 	for (auto i = 0; i < songresult->videos.size(); ++i)
 	{
@@ -45,10 +39,10 @@ void ToSearchMusic(std::wstring keyword){
 		SearchItemInfo[i].itemRect.bottom = padding + DPI(158) + i * DPI(34);
 
 		SearchItemInfo[i].id = i + 1;
-		SearchItemInfo[i].title = utf8_to_utf16le(song.title);
+		SearchItemInfo[i].title = util::utf8_to_utf16le(song.title);
 		SearchItemInfo[i].bvid = song.bvid;
-		SearchItemInfo[i].artist = utf8_to_utf16le(song.author.name);
-		SearchItemInfo[i].album = utf8_to_utf16le(std::string("Unkonw"));
+		SearchItemInfo[i].artist = util::utf8_to_utf16le(song.author);
+		SearchItemInfo[i].album = util::utf8_to_utf16le(std::string("Unkonw"));
 		SearchItemInfo[i].length = song.duration;
 		SearchItemInfo[i].heat = song.play;
 	}

@@ -4,8 +4,6 @@
 #include <windows.h>
 #include <nlohmann/json.hpp>
 #include <wincrypt.h>
-#include "../util/winget.hpp"
-#include "../util/utfconvert.h"
 
 namespace biliapi {
 
@@ -47,7 +45,7 @@ namespace biliapi {
         uint32_t order;
         uint64_t length;
         uint64_t size;
-        std::wstring url;
+        std::string url;
     };
     using DurlInfos = std::vector<DurlInfo>;
     void from_json(const nlohmann::json& j, DurlInfo& durlinfo_);
@@ -170,117 +168,28 @@ namespace biliapi {
 
     LiveStreamInfoPtr GetLiveStreamInfo(uint64_t cid);
 
-    namespace wbi {
-        inline std::string buvid3;
-        inline std::string mixin_key;
-
-        constexpr static std::array<uint8_t, 64> MIXIN_KEY_ENC_TAB_ = {
-            46, 47, 18, 2, 53, 8, 23, 32, 15, 50, 10, 31, 58, 3, 45, 35,
-            27, 43, 5, 49, 33, 9, 42, 19, 29, 28, 14, 39, 12, 38, 41, 13,
-            37, 48, 7, 16, 24, 55, 40, 61, 26, 17, 0, 1, 60, 51, 30, 4,
-            22, 25, 54, 21, 56, 59, 6, 63, 57, 62, 11, 36, 20, 34, 44, 52
-        };
-
-        /**
-         * @brief 初始化WBI
-         *
-         * 内部函数
-         */
-        void InitWBI();
-
-        /**
-         * @brief 获取`img_key`和`sub_key`
-         * 
-         * 内部函数
-         */
-        std::pair<std::string, std::string> Get_wbi_key();
-
-        /**
-         * @brief 计算`mixin_key`
-         * 
-         * 内部函数
-         */
-        std::string Get_mixin_key(const std::string& img_key, const std::string& sub_key);
-
-        /**
-         * @brief 获取`buvid3`
-         * 
-         * 内部函数
-         */
-        std::string Get_buvid3();
-
-        /**
-         * @brief 为参数`Params`签名
-         * 
-         * 当请求的接口需要WBI鉴权的时候需要对`Params`签名
-         */
-        void Sign(nlohmann::json& Params);
-
-        /**
-         * @brief GET请求
-         * 
-         * 使用WBI鉴权的GET请求
-         */
-        std::tuple<int, std::string> Get(const std::string& url, nlohmann::json& params);
-    }
-
     namespace search {
-        struct Author {
-			uint64_t mid;
-			std::string name;
-		};
-        using Authors = std::vector<Author>;
-		void from_json(const nlohmann::json& j, Author& author_);
+        static constexpr uint32_t DEFAULT_PAGE_SIZE = 20;
 
         struct Video {
 			std::string title;
 			uint64_t aid;
             std::string bvid;
-			Author author;
+			std::string author;
 			std::string duration;
 			uint32_t play;
 		};
         using Videos = std::vector<Video>;
-		void from_json(const nlohmann::json& j, Video& video_);
 
         struct SearchResult
 		{
+            int code;
 			Videos videos;
 			bool hasMore;
 			uint32_t videoCount;
-			int code;
 		};
         using SearchResultPtr = std::shared_ptr<SearchResult>;
-		void from_json(const nlohmann::json& j, SearchResult& searchresult_);
 
-        /**
-         * @brief 搜索视频
-         * 
-         * @ref https://socialsisteryi.github.io/bilibili-API-collect/docs/search/search_request.html#%E5%88%86%E7%B1%BB%E6%90%9C%E7%B4%A2-web%E7%AB%AF
-         */
-        std::tuple<int, SearchResultPtr> SearchVideo(const std::wstring& keyword, uint32_t page = 1);
-    }
-
-    namespace util {
-        std::string ToHex(unsigned char c);
-
-        std::string urlEncode(const std::string &value);
-
-        /**
-         * @brief 从Json编码Url参数字符串
-         * 
-         * 假定Json非空
-         */
-        std::string Json2UrlEncode(const nlohmann::json &Json);
-
-        /**
-         * @brief 从字符串获取HEX格式的MD5
-         */
-        std::string GetMd5Hex(const std::string &Input_str);
-
-        /**
-         * @brief 从search API返回的文本中去除`<em class="keyword">`和`</em>`标签
-         */
-        std::string RemoveKeywordTag(const std::string& input);
+        std::tuple<int, SearchResultPtr> SearchVideo(const std::string_view& keyword, uint32_t start_index = 0, uint32_t page_size = 12);
     }
 }

@@ -1,3 +1,4 @@
+#include "../main.h"
 #include "win_proc.h"
 
 #define STB_IMAGE_IMPLEMENTATION

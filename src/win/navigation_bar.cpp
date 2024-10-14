@@ -1,4 +1,5 @@
 #include "win_proc.h"
+#include "../main.h"
 #include "../myhead.h"
 #include <map>
 #include <string>

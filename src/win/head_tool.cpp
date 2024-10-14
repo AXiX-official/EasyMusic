@@ -1,5 +1,6 @@
 #include <windows.h>
 #include <winuser.h>
+#include "../main.h"
 #include "win_proc.h"
 #include "../myhead.h"
 #include <commctrl.h>

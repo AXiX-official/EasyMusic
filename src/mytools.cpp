@@ -1,5 +1,5 @@
 #include "myhead.h"
-
+#include "main.h"
 
 int cheackWin(HWND hwnd){
 	if(hwnd == NULL) {

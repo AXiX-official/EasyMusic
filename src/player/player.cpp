@@ -1,3 +1,4 @@
+#include "../main.h"
 #include "player.h"
 #include "cplayer.h"
 #include "../myhead.h"
@@ -16,8 +17,9 @@ void Player::SetMusic(std::string& bvid){
 
 	this->name = util::utf8_to_utf16le(basicInfo->title);
 	this->artist = util::utf8_to_utf16le(basicInfo->owner.name);
-
-	auto [code, cover] = biliapi::Get(basicInfo->pic);
+	auto pic_url = std::format("{}@{}w_{}h_1c_!web-home-common-cover.jpg", basicInfo->pic, 75, 50);
+	auto [code, cover] = biliapi::Get(pic_url);
+	//auto [code, cover] = biliapi::Get(basicInfo->pic);
 	if (code) {
 		
 	} else {

@@ -1,3 +1,4 @@
+#include "main.h"
 #include "myhead.h"
 #include "win/win_class.hpp"
 #include "running_info/running_info.h"
@@ -5,10 +6,6 @@
 #include "player/player.h"
 #include <dwmapi.h>
 
-std::wstring appName = L"MoMo";
-std::map<int,HWND> HWNDM;
-std::map<int,HBITMAP> BITM;
-double constDPI = 1;
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow) {
 	SetProcessDPIAware();
 	constDPI = GetScreenScale();

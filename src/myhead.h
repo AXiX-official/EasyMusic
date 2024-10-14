@@ -105,12 +105,6 @@ struct SearchItemInfo__struct{
 	RECT itemRect;
 };
 
-
-//导出的全局变量
-extern std::map<int,HWND> HWNDM;
-extern std::map<int,HBITMAP> BITM;
-extern double constDPI;
-extern std::wstring appName;
 extern std::map<int,MainIndexBTN> MainIndexList;
 extern std::map<std::string,HPEN> myPEN;
 extern std::map<std::string,HBRUSH> myBRUSH;

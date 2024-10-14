@@ -1,3 +1,4 @@
+#include "../main.h"
 #include "win_proc.h"
 #include "../myhead.h"
 #include <dwmapi.h>

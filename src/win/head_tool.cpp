@@ -14,20 +14,20 @@ void ToSearchMusic(std::wstring keyword){
 	int margin_top = DPI(4);
 	
 	
-	if(!HWNDM[H_SearchResultPage]){
+	if(!HWND_MAP[H_SearchResultPage]){
 		RECT MainRect;
-		GetWindowRect(HWNDM[H_MAIN_WIN], &MainRect);
+		GetWindowRect(HWND_MAP[H_MAIN_WIN], &MainRect);
 		int width = MainRect.right - MainRect.left;
 		int height = MainRect.bottom - MainRect.top;
-		HWNDM[H_SearchResultPage] = CreateWindowW( L"WhiteBackgroundClass",L"搜索结果页",WS_VISIBLE | WS_CHILD,
+		HWND_MAP[H_SearchResultPage] = CreateWindowW( L"WhiteBackgroundClass",L"搜索结果页",WS_VISIBLE | WS_CHILD,
 									    DPI(200),DPI(60),width-DPI(200),
-									    height-DPI(60)-DPI(67),HWNDM[H_MAIN_WIN],NULL,
-									    (HINSTANCE)GetWindowLongPtr(HWNDM[H_MAIN_WIN], GWLP_HINSTANCE),NULL);
+									    height-DPI(60)-DPI(67),HWND_MAP[H_MAIN_WIN],NULL,
+									    (HINSTANCE)GetWindowLongPtr(HWND_MAP[H_MAIN_WIN], GWLP_HINSTANCE),NULL);
 	}
 	SearchResultPage.keyword = keyword;
 	
 	RECT SearchResultPageRect;
-	GetWindowRect(HWNDM[H_SearchResultPage], &SearchResultPageRect);
+	GetWindowRect(HWND_MAP[H_SearchResultPage], &SearchResultPageRect);
 	int height = SearchResultPageRect.bottom - SearchResultPageRect.top;
 	int width = SearchResultPageRect.right - SearchResultPageRect.left;
 	auto[code, songresult] = biliapi::search::SearchVideo(util::ws2s(keyword));
@@ -59,15 +59,15 @@ void ToSearchMusic(std::wstring keyword){
 		if(!SearchItemInfo[i].hwnd){
 			SearchItemInfo[i].hwnd = CreateWindowW( L"STATIC",L"搜索结果项目",WS_VISIBLE | WS_CHILD,
 										    SearchItemInfo[i].itemRect.left,SearchItemInfo[i].itemRect.top,SearchItemInfo[i].itemRect.right-SearchItemInfo[i].itemRect.left,
-										    SearchItemInfo[i].itemRect.bottom-SearchItemInfo[i].itemRect.top,HWNDM[H_SearchResultPage],(HMENU)SearchItemInfo[i].id,
-										    (HINSTANCE)GetWindowLongPtr(HWNDM[H_SearchResultPage], GWLP_HINSTANCE),NULL);
+										    SearchItemInfo[i].itemRect.bottom-SearchItemInfo[i].itemRect.top,HWND_MAP[H_SearchResultPage],(HMENU)SearchItemInfo[i].id,
+										    (HINSTANCE)GetWindowLongPtr(HWND_MAP[H_SearchResultPage], GWLP_HINSTANCE),NULL);
 			SetWindowLongPtr(SearchItemInfo[i].hwnd, GWLP_WNDPROC, (LONG_PTR)SearchItemInfoProc);
 		}
 		
 		
 		//cout<<"test:"<<SearchItemInfo[i].id<<SearchItemInfo[i].title<<SearchItemInfo[i].aid<<SearchItemInfo[i].artist<<i<<endl;
 	}
-	InvalidateRect(HWNDM[H_SearchResultPage], NULL, TRUE);
+	InvalidateRect(HWND_MAP[H_SearchResultPage], NULL, TRUE);
 	//cout<<1;
 }
 
@@ -112,13 +112,13 @@ LRESULT CALLBACK searchEditProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM l
 int Loadhead(HINSTANCE hInstance,HWND hwnd){
 	
 //	RECT MainRect;
-//	GetWindowRect(HWNDM[H_MAIN_WIN], &MainRect);
+//	GetWindowRect(HWND_MAP[H_MAIN_WIN], &MainRect);
 //	int width = MainRect.right - MainRect.left;
 //	int height = MainRect.bottom - MainRect.top;
-//	HWNDM[H_SearchResultPage] = CreateWindowW( L"WhiteBackgroundClass",L"搜索结果页",WS_VISIBLE | WS_CHILD,
+//	HWND_MAP[H_SearchResultPage] = CreateWindowW( L"WhiteBackgroundClass",L"搜索结果页",WS_VISIBLE | WS_CHILD,
 //								    DPI(200),DPI(60),width-DPI(200),
-//								    height-DPI(60)-DPI(67),HWNDM[H_MAIN_WIN],NULL,
-//								    (HINSTANCE)GetWindowLongPtr(HWNDM[H_MAIN_WIN], GWLP_HINSTANCE),NULL);
+//								    height-DPI(60)-DPI(67),HWND_MAP[H_MAIN_WIN],NULL,
+//								    (HINSTANCE)GetWindowLongPtr(HWND_MAP[H_MAIN_WIN], GWLP_HINSTANCE),NULL);
 	
 	
 	
@@ -128,7 +128,7 @@ int Loadhead(HINSTANCE hInstance,HWND hwnd){
 								    0,0,DPI(1022),
 								    DPI(60),hwnd,NULL,
 								    (HINSTANCE)GetWindowLongPtr(hwnd, GWLP_HINSTANCE),NULL);
-	HWNDM[H_MYHEAD]=MainTitle;
+	HWND_MAP[H_MYHEAD]=MainTitle;
 	
 	//输入框外边框
 	HWND Edit_out_hwnm = CreateWindowExA(0, "Edit_out_class",NULL,
@@ -171,7 +171,7 @@ int Loadhead(HINSTANCE hInstance,HWND hwnd){
 									    DPI(1022-190),DPI(15),DPI(173),
 									    DPI(37),MainTitle,NULL,
 									    (HINSTANCE)GetWindowLongPtr(MainTitle, GWLP_HINSTANCE),NULL);
-	HWNDM[H_OPBTN] = hwnd_myOP_Btn;
+	HWND_MAP[H_OPBTN] = hwnd_myOP_Btn;
 	
 	
 	//这种方法感觉非常不好，我觉得像是底部控制音乐按钮那种绘制方式更优美

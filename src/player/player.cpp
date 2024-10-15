@@ -40,11 +40,11 @@ void Player::SetMusic(std::string& bvid){
 	this->UpdatePosition();
     player.newVolume = 1.0;
     //重绘底部左下角的歌曲信息
-    InvalidateRect(HWNDM[H_PlayingInfo_m], NULL, TRUE);
+    InvalidateRect(HWND_MAP[H_PlayingInfo_m], NULL, TRUE);
     //重绘进度条相关信息
-	InvalidateRect(HWNDM[H_PlayingControl], NULL, TRUE);
+	InvalidateRect(HWND_MAP[H_PlayingControl], NULL, TRUE);
 	//重绘右下角按钮
-	InvalidateRect(HWNDM[H_PlayingSet_m], NULL, TRUE);
+	InvalidateRect(HWND_MAP[H_PlayingSet_m], NULL, TRUE);
 }
 
 /*void Player::SetLive(uint64_t mid) {
@@ -84,11 +84,11 @@ void Player::SetMusic(std::string& bvid){
 	this->UpdatePosition();
     player.newVolume=player.getVolume();
     //重绘底部左下角的歌曲信息
-    InvalidateRect(HWNDM[H_PlayingInfo_m], NULL, TRUE);
+    InvalidateRect(HWND_MAP[H_PlayingInfo_m], NULL, TRUE);
     //重绘进度条相关信息
-	InvalidateRect(HWNDM[H_PlayingControl], NULL, TRUE);
+	InvalidateRect(HWND_MAP[H_PlayingControl], NULL, TRUE);
 	//重绘右下角按钮
-	InvalidateRect(HWNDM[H_PlayingSet_m], NULL, TRUE);
+	InvalidateRect(HWND_MAP[H_PlayingSet_m], NULL, TRUE);
 }*/
 
 void Player::UpdateTotalTime(){
@@ -110,22 +110,22 @@ void Player::Play(){
 	g_pPlayer->SetVolume(newVolume);
 	if(this->playing == 0){
 		this->playing = 1;
-		SetTimer(HWNDM[H_PlayingControl],163,1000,NULL);
+		SetTimer(HWND_MAP[H_PlayingControl],163,1000,NULL);
 	}
 }
 
 void Player::Pause(){
 	g_pPlayer->Pause();
 	this->playing = 0;
-	KillTimer(HWNDM[H_PlayingControl],163);
+	KillTimer(HWND_MAP[H_PlayingControl],163);
 }
 
 void Player::ProgressLoop(){
 	if(!this->playing){
-		KillTimer(HWNDM[H_PlayingControl],163);
+		KillTimer(HWND_MAP[H_PlayingControl],163);
 	}
 	this->UpdatePosition();
-	InvalidateRect(HWNDM[H_PlayingControl], NULL, TRUE);
+	InvalidateRect(HWND_MAP[H_PlayingControl], NULL, TRUE);
 }
 
 void Player::PlayFromPosition(long position){
@@ -133,7 +133,7 @@ void Player::PlayFromPosition(long position){
 	ps->PlayFromPosition(position);
 	if(this->playing == 0){
 		this->playing = 1;
-		SetTimer(HWNDM[H_PlayingControl],163,1000,NULL);
+		SetTimer(HWND_MAP[H_PlayingControl],163,1000,NULL);
 	}*/
 	g_pPlayer->SetPosition(position * 10000000);
 }

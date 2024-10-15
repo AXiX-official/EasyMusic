@@ -3,7 +3,6 @@
 
 #include <Windows.h>
 #include <string>
-#include "../../running_info/running_info.h"
 #include "../../myhead.h"
 class Tooltip
 {

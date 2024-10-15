@@ -25,7 +25,7 @@ template <class T> void SafeRelease(T **ppT)
     }
 }
 
-extern const UINT WM_APP_PLAYER_EVENT = WM_APP + 1;   
+inline const UINT WM_APP_PLAYER_EVENT = WM_APP + 1;   
 
     // WPARAM = IMFMediaEvent*, WPARAM = MediaEventType
 

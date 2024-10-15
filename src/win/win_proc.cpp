@@ -6,6 +6,7 @@
 #include "tooltip/tooltip.h"
 #include "../player/player.h"
 #include "../util/encoding.hpp"
+#include "../res/res.h"
 Tooltip tooltip;
 
 struct mouseState
@@ -128,35 +129,35 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM lParam) 
 				GetWindowRect(hwnd, &myrect);
 				int width = myrect.right - myrect.left;
 				int height = myrect.bottom - myrect.top;
-				if(HWNDM[H_MYHEAD]){
-					SetWindowPos(HWNDM[H_MYHEAD],HWND_TOP,0,0,width,DPI(60),SWP_NOMOVE | SWP_ASYNCWINDOWPOS | SWP_NOOWNERZORDER);
+				if(HWND_MAP[H_MYHEAD]){
+					SetWindowPos(HWND_MAP[H_MYHEAD],HWND_TOP,0,0,width,DPI(60),SWP_NOMOVE | SWP_ASYNCWINDOWPOS | SWP_NOOWNERZORDER);
 				}
-				if(HWNDM[H_OPBTN]){
-					SetWindowPos(HWNDM[H_OPBTN],HWND_TOP,width-DPI(190),DPI(15),DPI(173),DPI(37),SWP_NOSIZE | SWP_ASYNCWINDOWPOS | SWP_NOOWNERZORDER);
+				if(HWND_MAP[H_OPBTN]){
+					SetWindowPos(HWND_MAP[H_OPBTN],HWND_TOP,width-DPI(190),DPI(15),DPI(173),DPI(37),SWP_NOSIZE | SWP_ASYNCWINDOWPOS | SWP_NOOWNERZORDER);
 				}
-				if(HWNDM[H_MYFOOT]){
-					SetWindowPos(HWNDM[H_MYFOOT],HWND_TOP,0,height-DPI(60),width,DPI(60),SWP_ASYNCWINDOWPOS | SWP_NOOWNERZORDER);
+				if(HWND_MAP[H_MYFOOT]){
+					SetWindowPos(HWND_MAP[H_MYFOOT],HWND_TOP,0,height-DPI(60),width,DPI(60),SWP_ASYNCWINDOWPOS | SWP_NOOWNERZORDER);
 				}
-				if(HWNDM[H_LMENU]){
-					SetWindowPos(HWNDM[H_LMENU],HWND_TOP,0,DPI(60),DPI(200),height-DPI(127),SWP_ASYNCWINDOWPOS | SWP_NOOWNERZORDER);
+				if(HWND_MAP[H_LMENU]){
+					SetWindowPos(HWND_MAP[H_LMENU],HWND_TOP,0,DPI(60),DPI(200),height-DPI(127),SWP_ASYNCWINDOWPOS | SWP_NOOWNERZORDER);
 				}
-				if(HWNDM[H_PlayingInfo_m]){
-					SetWindowPos(HWNDM[H_PlayingInfo_m],HWND_TOP,DPI(12),height-DPI(55),DPI(250),DPI(43),SWP_NOSIZE | SWP_ASYNCWINDOWPOS | SWP_NOOWNERZORDER);
+				if(HWND_MAP[H_PlayingInfo_m]){
+					SetWindowPos(HWND_MAP[H_PlayingInfo_m],HWND_TOP,DPI(12),height-DPI(55),DPI(250),DPI(43),SWP_NOSIZE | SWP_ASYNCWINDOWPOS | SWP_NOOWNERZORDER);
 				}
-				if(HWNDM[H_PlayingSet_m]){
-					SetWindowPos(HWNDM[H_PlayingSet_m],HWND_TOP,width-DPI(250)-DPI(12),height-DPI(55),DPI(250),DPI(43),SWP_NOSIZE | SWP_ASYNCWINDOWPOS | SWP_NOOWNERZORDER);
+				if(HWND_MAP[H_PlayingSet_m]){
+					SetWindowPos(HWND_MAP[H_PlayingSet_m],HWND_TOP,width-DPI(250)-DPI(12),height-DPI(55),DPI(250),DPI(43),SWP_NOSIZE | SWP_ASYNCWINDOWPOS | SWP_NOOWNERZORDER);
 				}
-				if(HWNDM[H_PlayingControl]){
+				if(HWND_MAP[H_PlayingControl]){
 					int PcontrolWidth = DPI(420);
-					SetWindowPos(HWNDM[H_PlayingControl],HWND_TOP,(width-PcontrolWidth)/2,height-DPI(67-10),PcontrolWidth,DPI(67-10*2),SWP_ASYNCWINDOWPOS | SWP_NOOWNERZORDER);
+					SetWindowPos(HWND_MAP[H_PlayingControl],HWND_TOP,(width-PcontrolWidth)/2,height-DPI(67-10),PcontrolWidth,DPI(67-10*2),SWP_ASYNCWINDOWPOS | SWP_NOOWNERZORDER);
 				}
-				if(HWNDM[H_VolumePanel]){
-					SetWindowPos(HWNDM[H_VolumePanel],HWND_TOP,width-DPI(126),height-DPI(49+100),DPI(30),DPI(100),SWP_NOSIZE | SWP_ASYNCWINDOWPOS | SWP_NOOWNERZORDER);
+				if(HWND_MAP[H_VolumePanel]){
+					SetWindowPos(HWND_MAP[H_VolumePanel],HWND_TOP,width-DPI(126),height-DPI(49+100),DPI(30),DPI(100),SWP_NOSIZE | SWP_ASYNCWINDOWPOS | SWP_NOOWNERZORDER);
 				}
-				if(HWNDM[H_SearchResultPage]){
-					SetWindowPos(HWNDM[H_SearchResultPage],HWND_TOP,DPI(200),DPI(60),width-DPI(200),height-DPI(60)-DPI(67),SWP_ASYNCWINDOWPOS | SWP_NOOWNERZORDER);
+				if(HWND_MAP[H_SearchResultPage]){
+					SetWindowPos(HWND_MAP[H_SearchResultPage],HWND_TOP,DPI(200),DPI(60),width-DPI(200),height-DPI(60)-DPI(67),SWP_ASYNCWINDOWPOS | SWP_NOOWNERZORDER);
 					RECT SearchResultPageRect;
-					GetWindowRect(HWNDM[H_SearchResultPage], &SearchResultPageRect);
+					GetWindowRect(HWND_MAP[H_SearchResultPage], &SearchResultPageRect);
 					int sheight = SearchResultPageRect.bottom - SearchResultPageRect.top;
 					int swidth = SearchResultPageRect.right - SearchResultPageRect.left;
 					for(int i = 0;i<SearchItemInfo.size();i++){
@@ -255,9 +256,9 @@ LRESULT CALLBACK Edit_out_Proc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM lP
 				HBRUSH hbrBkgnd = NULL;
 				if (GetDlgCtrlID(hwndEdit) == 23)
 				{
-					SetTextColor(hdcEdit, RGB(255, 255, 255));
-					SetBkColor(hdcEdit, RGB(227, 62, 62));
-					hbrBkgnd = CreateSolidBrush(RGB(227, 62, 62));
+					SetTextColor(hdcEdit, theme::Color(RGB_SECONDARYCONTAINER));
+					SetBkColor(hdcEdit, theme::Color(RGB_ONSECONDARYCONTAINER));
+					hbrBkgnd = CreateSolidBrush(theme::Color(RGB_ONSECONDARYCONTAINER));
 				}
 				return (INT_PTR)hbrBkgnd; // 返回画刷句柄给系统
 			}
@@ -373,7 +374,7 @@ LRESULT CALLBACK tofullSProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM lPar
 					POINT pt;
 					GetCursorPos(&pt);
 					if(hwnd == WindowFromPoint(pt)){
-						if(IsZoomed(HWNDM[H_MAIN_WIN])){
+						if(IsZoomed(HWND_MAP[H_MAIN_WIN])){
 							tooltip.Show_(L"向下还原",pt.x,pt.y);
 						}else{
 							tooltip.Show_(L"最大化",pt.x,pt.y);
@@ -417,10 +418,10 @@ LRESULT CALLBACK tofullSProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM lPar
 			}
 		case WM_LBUTTONDOWN:
 			{
-				if(IsZoomed(HWNDM[H_MAIN_WIN])){
-					ShowWindow(HWNDM[H_MAIN_WIN],SW_RESTORE);
+				if(IsZoomed(HWND_MAP[H_MAIN_WIN])){
+					ShowWindow(HWND_MAP[H_MAIN_WIN],SW_RESTORE);
 				}else{
-					ShowWindow(HWNDM[H_MAIN_WIN],SW_MAXIMIZE);
+					ShowWindow(HWND_MAP[H_MAIN_WIN],SW_MAXIMIZE);
 				}
 				InvalidateRect(hwnd, NULL, FALSE);
 				break;
@@ -436,7 +437,7 @@ LRESULT CALLBACK tofullSProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM lPar
 					hpen = CreatePen(PS_SOLID, DPIW(1), RGB(251,217,217));
 				}
 				HPEN hOldPen = (HPEN)SelectObject(hdc,hpen);
-				if(IsZoomed(HWNDM[H_MAIN_WIN])){
+				if(IsZoomed(HWND_MAP[H_MAIN_WIN])){
 					//窗口化
 					MoveToEx(hdc,DPI(10),DDPI(12.666666),NULL);
 					LineTo(hdc,DPI(22),DDPI(12.666666));
@@ -516,7 +517,7 @@ LRESULT CALLBACK tosmallSProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM lPa
 			}
 		case WM_LBUTTONDOWN:
 			{
-				ShowWindow(HWNDM[H_MAIN_WIN],SW_MINIMIZE);
+				ShowWindow(HWND_MAP[H_MAIN_WIN],SW_MINIMIZE);
 				break;
 			}
 		case WM_PAINT:
@@ -632,7 +633,7 @@ LRESULT CALLBACK searchProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM lPara
 			{
 				PAINTSTRUCT ps;
 	            HDC hdc = BeginPaint(hwnd, &ps);
-	            HPEN hpen = CreatePen(PS_SOLID, DPI(1), RGB(251,217,217));
+	            HPEN hpen = CreatePen(PS_SOLID, DPI(1), theme::Color(RGB_SECONDARYCONTAINER));
 				HPEN hOldPen = (HPEN)SelectObject(hdc,hpen);
 				SelectObject(hdc, GetStockObject(NULL_BRUSH));
 				Ellipse (hdc, DDPI(5.333333), DPI(6), DDPI(15.333333), DPI(16));
@@ -739,7 +740,7 @@ LRESULT CALLBACK logoProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM lParam)
 }
 
 //myfoot事件
-LRESULT CALLBACK myfootProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM lParam) {
+/*LRESULT CALLBACK myfootProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM lParam) {
 	switch(Message) {
 		case WM_PAINT:
 			{
@@ -768,7 +769,7 @@ LRESULT CALLBACK myfootProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM lPara
 			return DefWindowProc(hwnd, Message, wParam, lParam);
 	}
 	return 0;
-}
+}*/
 
 //左边菜单事件
 LRESULT CALLBACK L_menuProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM lParam) {
@@ -777,7 +778,7 @@ LRESULT CALLBACK L_menuProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM lPara
 			{
 				PAINTSTRUCT ps;
 				HDC hdc = BeginPaint(hwnd, &ps);
-				HPEN hpen = CreatePen(PS_SOLID, 1, RGB(224,224,224));
+				HPEN hpen = CreatePen(PS_SOLID, 1, theme::Color(RGB_ONPRIMARYCONTAINER));
 			    HPEN holdpen=(HPEN)SelectObject(hdc, hpen);
 			    //Rectangle(hdc,0,0,ps.rcPaint.right,ps.rcPaint.bottom);
 			    MoveToEx(hdc, ps.rcPaint.right-1, 0, NULL);
@@ -804,7 +805,7 @@ LRESULT CALLBACK L_MainIndexProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM 
 			{
 				PAINTSTRUCT ps;
 				HDC hdc = BeginPaint(hwnd, &ps);
-				HPEN hpen = CreatePen(PS_SOLID, 1, RGB(224,224,224));
+				HPEN hpen = CreatePen(PS_SOLID, 1, theme::Color(RGB_ONPRIMARYCONTAINER));
 			    HPEN holdpen=(HPEN)SelectObject(hdc, hpen);
 			    //Rectangle(hdc,0,0,ps.rcPaint.right,ps.rcPaint.bottom);
 			    SelectObject(hdc,holdpen);
@@ -1552,7 +1553,7 @@ LRESULT CALLBACK PlayingControlProc(HWND hwnd, UINT Message, WPARAM wParam, LPAR
 				long newPosition = Pmousex/(progressWidth*1.0)*player.totalTime;
 				player.PlayFromPosition(newPosition);
 				player.UpdatePosition();
-				InvalidateRect(HWNDM[H_PlayingControl], NULL, TRUE);
+				InvalidateRect(HWND_MAP[H_PlayingControl], NULL, TRUE);
 				return 0;
 			}
 			//按钮组
@@ -1566,7 +1567,7 @@ LRESULT CALLBACK PlayingControlProc(HWND hwnd, UINT Message, WPARAM wParam, LPAR
 								}else{
 									player.Play();
 								}
-								InvalidateRect(HWNDM[H_PlayingControl], NULL, TRUE);
+								InvalidateRect(HWND_MAP[H_PlayingControl], NULL, TRUE);
 							}
 							break;
 						default:
@@ -1913,8 +1914,8 @@ LRESULT CALLBACK PlayingSetProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM l
 						player.newVolume = 0.0;
 						player.setVolume(0.0);
 					}
-					InvalidateRect(HWNDM[H_PlayingSet_m], NULL, TRUE);
-					InvalidateRect(HWNDM[H_VolumePanel], NULL, TRUE);
+					InvalidateRect(HWND_MAP[H_PlayingSet_m], NULL, TRUE);
+					InvalidateRect(HWND_MAP[H_VolumePanel], NULL, TRUE);
 					break;
 				default:
 					//TODO
@@ -2012,11 +2013,11 @@ LRESULT CALLBACK VolumePanelProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM 
 								tempV = 0;
 								//保存静音前的音量
 								player.theVolumeBeforeMute = player.newVolume;
-								InvalidateRect(HWNDM[H_PlayingSet_m], NULL, TRUE);
+								InvalidateRect(HWND_MAP[H_PlayingSet_m], NULL, TRUE);
 							}
 							//cout<<player.newVolume<<","<<tempV<<endl;
 							if(player.newVolume <= 0.001 && tempV > 0.0){
-								InvalidateRect(HWNDM[H_PlayingSet_m], NULL, TRUE);
+								InvalidateRect(HWND_MAP[H_PlayingSet_m], NULL, TRUE);
 							}
 							player.newVolume = tempV;
 							InvalidateRect(hwnd, NULL, TRUE);
@@ -2036,7 +2037,7 @@ LRESULT CALLBACK VolumePanelProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM 
 		case WM_MOUSELEAVE:{
 			if(!PlayingSetMouseState.btn_group[2]){
 				VolumePanel_hide();
-				InvalidateRect(HWNDM[H_PlayingSet_m], NULL, TRUE);
+				InvalidateRect(HWND_MAP[H_PlayingSet_m], NULL, TRUE);
 			}
 			break;
 			}
@@ -2058,11 +2059,11 @@ LRESULT CALLBACK VolumePanelProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM 
 						tempV = 0;
 						//保存静音前的音量
 						player.theVolumeBeforeMute = player.newVolume;
-						InvalidateRect(HWNDM[H_PlayingSet_m], NULL, TRUE);
+						InvalidateRect(HWND_MAP[H_PlayingSet_m], NULL, TRUE);
 					}
 					//cout<<player.newVolume<<","<<tempV<<endl;
 					if(player.newVolume==0&&tempV>0){
-						InvalidateRect(HWNDM[H_PlayingSet_m], NULL, TRUE);
+						InvalidateRect(HWND_MAP[H_PlayingSet_m], NULL, TRUE);
 					}
 					player.newVolume = tempV;
 					//cout<<player.newVolume<<endl;
@@ -2264,23 +2265,23 @@ LRESULT CALLBACK SearchResultPageProc(HWND hwnd, UINT Message, WPARAM wParam, LP
 			if(xPos>padding-gap&&yPos>padding+DPI(40)-gap&&xPos<padding+DPI(140)+gap&&yPos<padding+DPI(74)+gap){
 				if(!SearchResultPage.PlayALL){
 					SearchResultPage.PlayALL = 1;
-					InvalidateRect(HWNDM[H_SearchResultPage], NULL, TRUE);
+					InvalidateRect(HWND_MAP[H_SearchResultPage], NULL, TRUE);
 				}
 			}else{
 				if(SearchResultPage.PlayALL){
 					SearchResultPage.PlayALL = 0;
-					InvalidateRect(HWNDM[H_SearchResultPage], NULL, TRUE);
+					InvalidateRect(HWND_MAP[H_SearchResultPage], NULL, TRUE);
 				}
 			}
 			if(xPos>padding+DownloadAll_x+DPI(10)-gap&&yPos>padding+DPI(40)-gap&&xPos<padding+DPI(140)+DownloadAll_x+gap&&yPos<padding+DPI(74)+gap){
 				if(!SearchResultPage.DownloadALL){
 					SearchResultPage.DownloadALL = 1;
-					InvalidateRect(HWNDM[H_SearchResultPage], NULL, TRUE);
+					InvalidateRect(HWND_MAP[H_SearchResultPage], NULL, TRUE);
 				}
 			}else{
 				if(SearchResultPage.DownloadALL){
 					SearchResultPage.DownloadALL = 0;
-					InvalidateRect(HWNDM[H_SearchResultPage], NULL, TRUE);
+					InvalidateRect(HWND_MAP[H_SearchResultPage], NULL, TRUE);
 				}
 			}
 			for(int i = 0;i<SearchItemInfo.size();i++){

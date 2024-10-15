@@ -18,14 +18,14 @@ double GetScreenScale() {
     return dpiX/96.0;
 }
 int DPI(int num){
-	return (int)(num*constDPI);
+	return (int)(num*DEVICE_DPI);
 }
 int DDPI(double num){
-	return (int)(num*constDPI);
+	return (int)(num*DEVICE_DPI);
 }
 int DPIW(double num){
-	return (int)(num*(constDPI+0.7));
+	return (int)(num*(DEVICE_DPI+0.7));
 }
 double DPIP(double num){
-	return num*constDPI;
+	return num*DEVICE_DPI;
 }

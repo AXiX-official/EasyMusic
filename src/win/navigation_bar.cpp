@@ -33,7 +33,7 @@ int LoadLmenu(HINSTANCE hInstance,HWND hwnd){
 							    0,DPI(60),DPI(200),
 							    DPI(543),hwnd,NULL,
 							    (HINSTANCE)GetWindowLongPtr(hwnd, GWLP_HINSTANCE),NULL);
-	HWNDM[H_LMENU]=myLMENU;
+	HWND_MAP[H_LMENU]=myLMENU;
 	RECT myLMENU_rect;
 	GetWindowRect(myLMENU, &myLMENU_rect);
 	int LM_width = myLMENU_rect.right - myLMENU_rect.left;

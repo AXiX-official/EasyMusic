@@ -33,6 +33,11 @@ target("MoMo")
     if is_mode("release") then
         add_cxflags("/O2", "/GL", "/GA", "/Gw", "/Gy", "/MP")
         add_ldflags("/OPT:REF", "/LTCG")
+    elseif is_mode("debug") then
+        add_defines("DEBUG")
+        add_cxflags("/Od", "/Zi")
+        add_ldflags("/DEBUG")
+        set_basename("MoMo_debug")
     end
 
     add_syslinks(

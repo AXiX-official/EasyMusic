@@ -1,8 +1,9 @@
 #pragma once
 
-#include <windows.h>
-
 #include "win_proc.h"
+#include "../res/res.h"
+
+#include <windows.h>
 
 //检测窗口类是否注册成功
 static int cheackClass(WNDCLASSEX wc){
@@ -22,7 +23,7 @@ inline int init_wc_Class(HINSTANCE hInstance){
 	Mainwin.hInstance	 = hInstance;
 	Mainwin.hCursor		 = LoadCursor(NULL, IDC_ARROW);
 	Mainwin.style		 = CS_HREDRAW | CS_VREDRAW | CS_PARENTDC;
-	Mainwin.hbrBackground = CreateSolidBrush(RGB(255,255,255));
+	Mainwin.hbrBackground = CreateSolidBrush(theme::Color(RGB_SURFACE));
 	Mainwin.lpszClassName = TEXT("Mainwin");
 	Mainwin.hIcon		 = LoadIcon(hInstance, MAKEINTRESOURCE(IDI_EASYMUSIC_ICON));
 	Mainwin.hIconSm		 = LoadIcon(hInstance, MAKEINTRESOURCE(IDI_EASYMUSIC_ICON));
@@ -35,20 +36,20 @@ inline int init_wc_Class(HINSTANCE hInstance){
 	myhead.lpfnWndProc	 = mytitleProc;
 	myhead.hInstance	 = hInstance;
 	myhead.hCursor		 = LoadCursor(NULL, IDC_ARROW);	
-	myhead.hbrBackground = CreateSolidBrush(RGB(236,65,65));
+	myhead.hbrBackground = CreateSolidBrush(theme::Color(RGB_SECONDARY));
 	myhead.lpszClassName = TEXT("myhead");
 	cheackClass(myhead);
 	
 	//foot栏类
-	WNDCLASSEX myfoot;
+	/*WNDCLASSEX myfoot;
 	memset(&myfoot,0,sizeof(myfoot));
 	myfoot.cbSize		 = sizeof(WNDCLASSEX);
 	myfoot.lpfnWndProc	 = myfootProc;
 	myfoot.hInstance	 = hInstance;
 	myfoot.hCursor		 = LoadCursor(NULL, IDC_ARROW);	
-	myfoot.hbrBackground = CreateSolidBrush(RGB(49,193,228));
+	myfoot.hbrBackground = CreateSolidBrush(theme::Color(RGB_ERROR));
 	myfoot.lpszClassName = TEXT("myfoot");
-	cheackClass(myfoot);
+	cheackClass(myfoot);*/
 	
 	//左边的菜单类
 	WNDCLASSEX LMENU;
@@ -57,7 +58,7 @@ inline int init_wc_Class(HINSTANCE hInstance){
 	LMENU.lpfnWndProc	 = L_menuProc;
 	LMENU.hInstance	 = hInstance;
 	LMENU.hCursor		 = LoadCursor(NULL, IDC_ARROW);	
-	LMENU.hbrBackground = CreateSolidBrush(RGB(255,255,255));
+	LMENU.hbrBackground = CreateSolidBrush(theme::Color(RGB_SECONDARYCONTAINER));
 	LMENU.lpszClassName = TEXT("Lmenu");
 	cheackClass(LMENU);
 	
@@ -68,7 +69,7 @@ inline int init_wc_Class(HINSTANCE hInstance){
 	MainIndex_Btn.lpfnWndProc	 = L_MainIndex_btnProc;
 	MainIndex_Btn.hInstance	 = hInstance;
 	MainIndex_Btn.hCursor		 = LoadCursor(NULL, IDC_ARROW);
-	MainIndex_Btn.hbrBackground = CreateSolidBrush(RGB(255,255,255));
+	MainIndex_Btn.hbrBackground = CreateSolidBrush(theme::Color(RGB_PRIMARYCONTAINER));
 	MainIndex_Btn.lpszClassName = TEXT("MainIndex_Btn");
 	cheackClass(MainIndex_Btn);
 	
@@ -79,7 +80,7 @@ inline int init_wc_Class(HINSTANCE hInstance){
 	myMusicItem_Btn.lpfnWndProc	 = L_Mymusic_btnProc;
 	myMusicItem_Btn.hInstance	 = hInstance;
 	myMusicItem_Btn.hCursor		 = LoadCursor(NULL, IDC_ARROW);
-	myMusicItem_Btn.hbrBackground = CreateSolidBrush(RGB(255,255,255));
+	myMusicItem_Btn.hbrBackground = CreateSolidBrush(theme::Color(RGB_PRIMARYCONTAINER));
 	myMusicItem_Btn.lpszClassName = TEXT("myMusicItem_Btn");
 	cheackClass(myMusicItem_Btn);
 	
@@ -90,7 +91,7 @@ inline int init_wc_Class(HINSTANCE hInstance){
 	LMENU_scroll.lpfnWndProc	 = DefWindowProc;
 	LMENU_scroll.hInstance	 = hInstance;
 	LMENU_scroll.hCursor		 = LoadCursor(NULL, IDC_ARROW);	
-	//LMENU_scroll.hbrBackground = CreateSolidBrush(RGB(33,52,65));
+	LMENU_scroll.hbrBackground = CreateSolidBrush(theme::Color(RGB_PRIMARYCONTAINER));
 	LMENU_scroll.lpszClassName = TEXT("LMENU_scroll");
 	cheackClass(LMENU_scroll);
 	
@@ -101,7 +102,7 @@ inline int init_wc_Class(HINSTANCE hInstance){
 	Edit_out_class.lpfnWndProc	 = Edit_out_Proc;
 	Edit_out_class.hInstance	 = hInstance;
 	Edit_out_class.hCursor		 = LoadCursor(NULL, IDC_ARROW);	
-	Edit_out_class.hbrBackground = CreateSolidBrush(RGB(227, 62, 62));
+	Edit_out_class.hbrBackground = CreateSolidBrush(theme::Color(RGB_ONSECONDARYCONTAINER));
 	Edit_out_class.lpszClassName = TEXT("Edit_out_class");
 	cheackClass(Edit_out_class);
 	
@@ -112,7 +113,7 @@ inline int init_wc_Class(HINSTANCE hInstance){
 	myOP_Btn_Class.lpfnWndProc	 = myOP_BtnProc;
 	myOP_Btn_Class.hInstance	 = hInstance;
 	myOP_Btn_Class.hCursor		 = LoadCursor(NULL, IDC_ARROW);	
-	myOP_Btn_Class.hbrBackground = CreateSolidBrush(RGB(236,65,65));
+	myOP_Btn_Class.hbrBackground = CreateSolidBrush(theme::Color(RGB_SECONDARY));
 	myOP_Btn_Class.lpszClassName = TEXT("myOP_Btn_Class");
 	cheackClass(myOP_Btn_Class);
 	
@@ -123,7 +124,7 @@ inline int init_wc_Class(HINSTANCE hInstance){
 	WhiteBackgroundClass.lpfnWndProc   = SearchResultPageProc;
 	WhiteBackgroundClass.hInstance	   = hInstance;
 	WhiteBackgroundClass.hCursor	   = LoadCursor(NULL, IDC_ARROW);	
-	WhiteBackgroundClass.hbrBackground = CreateSolidBrush(RGB(255,255,255));
+	WhiteBackgroundClass.hbrBackground = CreateSolidBrush(theme::Color(RGB_SURFACECONTAINERLOWEST));
 	WhiteBackgroundClass.lpszClassName = TEXT("WhiteBackgroundClass");
 	cheackClass(WhiteBackgroundClass);
 	

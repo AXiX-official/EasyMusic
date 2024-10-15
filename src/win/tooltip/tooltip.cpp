@@ -1,5 +1,7 @@
 #include "tooltip.h"
-RunningInfo running_info;
+
+#include "../../main.h"
+#include "../../res/colors.h"
 
 LRESULT CALLBACK TooltipProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM lParam);
 
@@ -11,9 +13,9 @@ Tooltip::Tooltip()
 	memset(&tooltipClass,0,sizeof(tooltipClass));
 	tooltipClass.cbSize		 = sizeof(WNDCLASSEX);
 	tooltipClass.lpfnWndProc = TooltipProc;
-	tooltipClass.hInstance	 = running_info.hInstance;
+	tooltipClass.hInstance	 = Main_hInstance;
 	tooltipClass.style		 = CS_HREDRAW | CS_VREDRAW | CS_PARENTDC;
-	tooltipClass.hbrBackground = CreateSolidBrush(RGB(255,255,255));
+	tooltipClass.hbrBackground = CreateSolidBrush(theme::Color(RGB_INVERSEONSURFACE));
 	tooltipClass.lpszClassName = TEXT("tooltip");
 	if(!RegisterClassEx(&tooltipClass)) {
 		MessageBoxW(NULL, L"窗口类注册失败!",L"错误!",MB_ICONEXCLAMATION|MB_OK);
@@ -21,8 +23,8 @@ Tooltip::Tooltip()
 	}
 	this->hwnd_ = CreateWindowExA(WS_EX_TOPMOST|WS_EX_TOOLWINDOW,"tooltip",NULL, 
 									WS_POPUP,0, 0,
-									0, 0,running_info.hMainWin,
-									NULL, running_info.hInstance, NULL);
+									0, 0,hMainWin,
+									NULL, Main_hInstance, NULL);
 }
 
 Tooltip::~Tooltip()
@@ -64,13 +66,13 @@ int Tooltip::Hide_(){
 int Tooltip::OnPaint_(HWND hwnd, UINT Message, WPARAM wParam, LPARAM lParam){
     PAINTSTRUCT ps;
     HDC hdc = BeginPaint(hwnd, &ps);
-    HPEN hpen = CreatePen(PS_SOLID, 1, RGB(77,62,64));
+    HPEN hpen = CreatePen(PS_SOLID, 1, theme::Color(RGB_INVERSEPRIMARY));
     SelectObject(hdc, (HGDIOBJ)hpen);
     Rectangle(hdc,0,0,ps.rcPaint.right,ps.rcPaint.bottom);
     
     HFONT hFont = CreateFont(DDPI(13.333333), 0, 0, 0, 400, FALSE, FALSE, FALSE, DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, DEFAULT_QUALITY, DEFAULT_PITCH | FF_DONTCARE, TEXT("Arial"));
     HGDIOBJ hOldFont = SelectObject(hdc, hFont);
-    SetTextColor(hdc, RGB(77,62,64));
+    SetTextColor(hdc, theme::Color(RGB_INVERSEPRIMARY));
     DrawTextW(hdc,this->Text_.c_str(),-1,&ps.rcPaint,DT_CENTER|DT_VCENTER|DT_SINGLELINE);
     DeleteObject(hFont);
     DeleteObject(hpen);

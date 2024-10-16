@@ -1,4 +1,4 @@
 ﻿.vscode/
-src/.xmake/
+.xmake/
 src/test/
-src/build
+build

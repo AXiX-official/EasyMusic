@@ -22,12 +22,12 @@ end
 target("MoMo")
     set_kind("binary")
     add_files(
-        "*.cpp",
-        "win/*.cpp",
-        "win/tooltip/*.cpp",
-        "res/*.rc",
-        "bili_sdk/biliapi.cpp",
-        "player/*.cpp"
+        "src/*.cpp",
+        "src/win/*.cpp",
+        "src/win/tooltip/*.cpp",
+        "src/res/*.rc",
+        "src/bili_sdk/biliapi.cpp",
+        "src/player/*.cpp"
     )
 
     if is_mode("release") then
@@ -54,5 +54,5 @@ target("MoMo")
     end
 
     after_build(function (target)
-        os.cp("res/emf", target:targetdir() .. "/res/emf")
+        os.cp("src/res/emf", target:targetdir() .. "/res/emf")
     end)

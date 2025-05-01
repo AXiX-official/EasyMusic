@@ -21,7 +21,7 @@ namespace biliapi {
     };
     void from_json(const nlohmann::json& j, VideoPagelistResult& videopagelist_);
 
-    /*struct DashAudioInfo {
+    struct DashAudioInfo {
         uint32_t id;
         std::string baseUrl;
         std::string base_url;
@@ -35,11 +35,11 @@ namespace biliapi {
 
     struct DashInfo {
         int code;
-        uint32_t duration;
+        uint64_t timelength;
         DashAudioInfos audioInfos;
     };
     using DashInfoPtr = std::shared_ptr<DashInfo>;
-    void from_json(const nlohmann::json& j, DashInfo& dashinfo_);*/
+    void from_json(const nlohmann::json& j, DashInfo& dashinfo_);
 
     struct DurlInfo {
         uint32_t order;
@@ -131,7 +131,12 @@ namespace biliapi {
         return nlohmann::json::parse(sv).template get<T>();
     }
 
-    template<typename InfoType>
+    template<typename T>
+    concept ParsableFromJson = requires(T t, const std::string& data) {
+        { parse<T>(data) } -> std::convertible_to<T>;
+    };
+
+    template<ParsableFromJson InfoType>
     std::tuple<int, std::shared_ptr<InfoType>> GetInfo(const std::string& baseUrl, nlohmann::json& params, std::function<std::tuple<int, std::string>(const std::string&, nlohmann::json&)> Get) {
         auto [code, data] = Get(baseUrl, params);
         if (code)

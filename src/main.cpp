@@ -1,7 +1,7 @@
 #include "main.h"
 
 #include "myhead.h"
-#include "win/win_class.hpp"
+#include "wind/win_class.hpp"
 #include "bili_sdk/biliapi.h"
 #include "player/player.h"
 
@@ -28,10 +28,11 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	freopen_s(&stream, "CON", "r", stdin);
 	freopen_s(&stream, "CON", "w", stdout);
 	freopen_s(&stream, "CON", "w", stderr);
-	theme::theme = theme::Theme::Dark;
+	std::cout << "Debug mode" << std::endl;
+	//theme::theme = theme::Theme::Dark;
 #endif
 
-	init_wc_Class(hInstance);
+	registerAllWinClass(hInstance);
 	init_gdiDevice();
 	HWND hwnd = CreateWindowExW(WS_EX_OVERLAPPEDWINDOW,TEXT(L"Mainwin"),appName.c_str(),
 								WS_VISIBLE | WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN,CW_USEDEFAULT,
@@ -54,8 +55,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	UpdateWindow(hwnd);
 
 	biliapi::Init();
-	HRESULT hr = CPlayer::CreateInstance(hwnd, hwnd, &g_pPlayer); 
-	
+	//HRESULT hr = CPlayer::CreateInstance(hwnd, hwnd, &g_pPlayer); 
+	HRESULT hr = MMFPlayer::CreateInstance(false, &g_pPlayer); 
 	//player.SetMusic("BV1iQ4y1u7u2");
 
 	//消息循环

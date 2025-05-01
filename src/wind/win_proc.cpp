@@ -6,6 +6,7 @@
 #include "tooltip/tooltip.h"
 #include "../player/player.h"
 #include "../util/encoding.hpp"
+#include "../util/String.hpp"
 #include "../res/res.h"
 Tooltip tooltip;
 
@@ -48,9 +49,9 @@ void OnPlayerEvent(HWND hwnd, WPARAM pUnkPtr)
 //主窗口事件
 LRESULT CALLBACK WndProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM lParam) {
 	switch(Message) {
-		case WM_APP_PLAYER_EVENT:
+		/*case WM_APP_PLAYER_EVENT:
 			OnPlayerEvent(hwnd, wParam);
-			break;
+			break;*/
 		case WM_GETMINMAXINFO:
 			{
 				MINMAXINFO* pMMI = (MINMAXINFO*)lParam;
@@ -256,9 +257,9 @@ LRESULT CALLBACK Edit_out_Proc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM lP
 				HBRUSH hbrBkgnd = NULL;
 				if (GetDlgCtrlID(hwndEdit) == 23)
 				{
-					SetTextColor(hdcEdit, theme::Color(RGB_SECONDARYCONTAINER));
-					SetBkColor(hdcEdit, theme::Color(RGB_ONSECONDARYCONTAINER));
-					hbrBkgnd = CreateSolidBrush(theme::Color(RGB_ONSECONDARYCONTAINER));
+					SetTextColor(hdcEdit, TRGB(RGB_SECONDARYCONTAINER));
+					SetBkColor(hdcEdit, TRGB(RGB_ONSECONDARYCONTAINER));
+					hbrBkgnd = CreateSolidBrush(TRGB(RGB_ONSECONDARYCONTAINER));
 				}
 				return (INT_PTR)hbrBkgnd; // 返回画刷句柄给系统
 			}
@@ -633,7 +634,7 @@ LRESULT CALLBACK searchProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM lPara
 			{
 				PAINTSTRUCT ps;
 	            HDC hdc = BeginPaint(hwnd, &ps);
-	            HPEN hpen = CreatePen(PS_SOLID, DPI(1), theme::Color(RGB_SECONDARYCONTAINER));
+	            HPEN hpen = CreatePen(PS_SOLID, DPI(1), TRGB(RGB_SECONDARYCONTAINER));
 				HPEN hOldPen = (HPEN)SelectObject(hdc,hpen);
 				SelectObject(hdc, GetStockObject(NULL_BRUSH));
 				Ellipse (hdc, DDPI(5.333333), DPI(6), DDPI(15.333333), DPI(16));
@@ -778,7 +779,7 @@ LRESULT CALLBACK L_menuProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM lPara
 			{
 				PAINTSTRUCT ps;
 				HDC hdc = BeginPaint(hwnd, &ps);
-				HPEN hpen = CreatePen(PS_SOLID, 1, theme::Color(RGB_ONPRIMARYCONTAINER));
+				HPEN hpen = CreatePen(PS_SOLID, 1, TRGB(RGB_ONPRIMARYCONTAINER));
 			    HPEN holdpen=(HPEN)SelectObject(hdc, hpen);
 			    //Rectangle(hdc,0,0,ps.rcPaint.right,ps.rcPaint.bottom);
 			    MoveToEx(hdc, ps.rcPaint.right-1, 0, NULL);
@@ -805,7 +806,7 @@ LRESULT CALLBACK L_MainIndexProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM 
 			{
 				PAINTSTRUCT ps;
 				HDC hdc = BeginPaint(hwnd, &ps);
-				HPEN hpen = CreatePen(PS_SOLID, 1, theme::Color(RGB_ONPRIMARYCONTAINER));
+				HPEN hpen = CreatePen(PS_SOLID, 1, TRGB(RGB_ONPRIMARYCONTAINER));
 			    HPEN holdpen=(HPEN)SelectObject(hdc, hpen);
 			    //Rectangle(hdc,0,0,ps.rcPaint.right,ps.rcPaint.bottom);
 			    SelectObject(hdc,holdpen);
@@ -1471,7 +1472,7 @@ LRESULT CALLBACK PlayingControlProc(HWND hwnd, UINT Message, WPARAM wParam, LPAR
 				}
 				ss=newPosition;
 				std::wstring tooltipcontext = (mm<10?L"0":L"") + std::to_wstring(mm)+L":" + (ss<10?L"0":L"") + std::to_wstring(ss);*/
-				std::wstring tooltipcontext = util::s2ws(util::Second2WString(newPosition));
+				String tooltipcontext = util::Second2WString(newPosition);
 				POINT pt;
 				GetCursorPos(&pt);
 				tooltip.Show_(tooltipcontext,pt.x,pt.y);
@@ -2006,6 +2007,7 @@ LRESULT CALLBACK VolumePanelProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM 
 						//cout<<1<<endl;
 						if(wParam==MK_LBUTTON){
 							float tempV = (height-yPos-padding)/((height-padding*2)*1.0);
+							std::cout << "tempV:"<<tempV<<std::endl;
 							if(tempV > 1.0){
 								tempV = 1.0;
 							}

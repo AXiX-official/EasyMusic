@@ -6,10 +6,15 @@
 #include <commctrl.h>
 #include "../bili_sdk/biliapi.h"
 #include "../util/encoding.hpp"
+#include "../util/String.hpp"
 
 std::map<int,SearchItemInfo__struct> SearchItemInfo;
 
-void ToSearchMusic(std::wstring keyword){
+void ToSearchMusic(const String& keyword){
+	#ifdef DEBUG
+	#include <iostream>
+		std::cout << "接收到:" << (std::string)keyword << std::endl;
+	#endif
 	int padding = DPI(28);
 	int margin_top = DPI(4);
 	
@@ -19,7 +24,7 @@ void ToSearchMusic(std::wstring keyword){
 		GetWindowRect(HWND_MAP[H_MAIN_WIN], &MainRect);
 		int width = MainRect.right - MainRect.left;
 		int height = MainRect.bottom - MainRect.top;
-		HWND_MAP[H_SearchResultPage] = CreateWindowW( L"WhiteBackgroundClass",L"搜索结果页",WS_VISIBLE | WS_CHILD,
+		HWND_MAP[H_SearchResultPage] = CreateWindowW( L"SurfaceBackgroundClass",L"搜索结果页",WS_VISIBLE | WS_CHILD,
 									    DPI(200),DPI(60),width-DPI(200),
 									    height-DPI(60)-DPI(67),HWND_MAP[H_MAIN_WIN],NULL,
 									    (HINSTANCE)GetWindowLongPtr(HWND_MAP[H_MAIN_WIN], GWLP_HINSTANCE),NULL);
@@ -30,7 +35,7 @@ void ToSearchMusic(std::wstring keyword){
 	GetWindowRect(HWND_MAP[H_SearchResultPage], &SearchResultPageRect);
 	int height = SearchResultPageRect.bottom - SearchResultPageRect.top;
 	int width = SearchResultPageRect.right - SearchResultPageRect.left;
-	auto[code, songresult] = biliapi::search::SearchVideo(util::ws2s(keyword));
+	auto[code, songresult] = biliapi::search::SearchVideo(keyword);
 
 	for (auto i = 0; i < songresult->videos.size(); ++i)
 	{
@@ -82,23 +87,23 @@ LRESULT CALLBACK searchEditProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM l
 					wchar_t Text[255];
 					memset(Text,0,255);
 					GetWindowTextW(hwnd,Text,len+1);
-					//cout<<"接收到:"<<len<<"->"<<Text<<endl;
-					// live: 开头转SetLive
-					/*if (wcsncmp(Text, L"live:", 5) == 0)
-					{
-						std::wstring wstr(Text);
-						std::string str(wstr.begin(), wstr.end());
-						str = str.substr(5);
-						uint64_t mid = std::stoull(str);
-						player.SetLive(mid);
-						return 0;
-					}*/
+				#ifdef DEBUG
+					#include <iostream>
+					std::wcout << L"接收到:" << len << L"->" << Text << std::endl;
+				#endif
 					ToSearchMusic(Text);
 	                return 0;
 				}
 			}
 			return CallWindowProc((WNDPROC)OldEditProc, hwnd, Message, wParam, lParam);
 		}
+		case WM_KEYDOWN: {
+            if ((wParam == 'A') && (GetKeyState(VK_CONTROL) & 0x8000)) {
+                SendMessage(hwnd, EM_SETSEL, 0, -1);
+                return 0;
+            }
+            break;
+        }
 		case WM_DESTROY: {
 			PostQuitMessage(0);
 			break;
@@ -115,7 +120,7 @@ int Loadhead(HINSTANCE hInstance,HWND hwnd){
 //	GetWindowRect(HWND_MAP[H_MAIN_WIN], &MainRect);
 //	int width = MainRect.right - MainRect.left;
 //	int height = MainRect.bottom - MainRect.top;
-//	HWND_MAP[H_SearchResultPage] = CreateWindowW( L"WhiteBackgroundClass",L"搜索结果页",WS_VISIBLE | WS_CHILD,
+//	HWND_MAP[H_SearchResultPage] = CreateWindowW( L"SurfaceBackgroundClass",L"搜索结果页",WS_VISIBLE | WS_CHILD,
 //								    DPI(200),DPI(60),width-DPI(200),
 //								    height-DPI(60)-DPI(67),HWND_MAP[H_MAIN_WIN],NULL,
 //								    (HINSTANCE)GetWindowLongPtr(HWND_MAP[H_MAIN_WIN], GWLP_HINSTANCE),NULL);

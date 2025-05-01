@@ -1,12 +1,15 @@
 #include "../main.h"
 #include "player.h"
-#include "cplayer.h"
+//#include "cplayer.h"
+#include "MMFPlayer.hpp"
 #include "../myhead.h"
 #include "../bili_sdk/biliapi.h"
 #include "../util/encoding.hpp"
+#include "../util/String.hpp"
 #include <chrono>
 
-CPlayer* g_pPlayer;
+//CPlayer* g_pPlayer;
+MMFPlayer* g_pPlayer;
 Player player;
 
 void Player::SetMusic(std::string& bvid){
@@ -32,9 +35,13 @@ void Player::SetMusic(std::string& bvid){
         MessageBoxW(NULL, L"Failed to get dash info", L"Error", MB_OK);
         return;
     }
-	auto url = util::s2ws(videoInfo->durlInfos[0].url);
-    auto hr = g_pPlayer->OpenURL(url, true);
-	this->playing = g_pPlayer->IsPlaying() ? 1 : 0;
+	#ifdef DEBUG
+	#include <iostream>
+	std::cout << "Video url: " << videoInfo->durlInfos[0].url << std::endl;
+	#endif
+	String url = videoInfo->durlInfos[0].url;
+    auto hr = g_pPlayer->OpenURL(((std::wstring)url).c_str(), true);
+	this->playing = g_pPlayer->GetState() == MMFPlayerState::Started ? 1 : 0;
 
 	this->UpdateTotalTime();
 	this->UpdatePosition();
@@ -92,7 +99,7 @@ void Player::SetMusic(std::string& bvid){
 }*/
 
 void Player::UpdateTotalTime(){
-	auto lLength = g_pPlayer->GetTotalTime();
+	auto lLength = g_pPlayer->GetDuration() / 1000;
 	this->totalTime = lLength;
 	std::chrono::hh_mm_ss time{ std::chrono::seconds(lLength) };
 	auto mm = time.minutes().count() + time.hours().count() * 60;
@@ -100,7 +107,7 @@ void Player::UpdateTotalTime(){
 	this->totalTime_str = std::format("{}{}:{}{}", (mm < 10 ? "0" : ""), mm, (ss < 10 ? "0" : ""), ss);
 }
 void Player::UpdatePosition(){
-	auto lPosition = g_pPlayer->GetCurrentPosition();
+	auto lPosition = g_pPlayer->GetPosition() / 1000;
 	this->position = lPosition;
 	this->position_str = util::Second2WString(lPosition);
 }
@@ -135,7 +142,7 @@ void Player::PlayFromPosition(long position){
 		this->playing = 1;
 		SetTimer(HWND_MAP[H_PlayingControl],163,1000,NULL);
 	}*/
-	g_pPlayer->SetPosition(position * 10000000);
+	g_pPlayer->SetPosition(position * 1000);
 }
 
 float Player::getVolume(){

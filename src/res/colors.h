@@ -192,3 +192,5 @@ namespace theme {
         return theme == Theme::Light ? LightRGBs[color] : DarkRGBs[color];
     }
 }
+
+#define TRGB(color) theme::Color(color)

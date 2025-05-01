@@ -912,10 +912,46 @@ HRESULT CreatePlaybackTopology(
     // For each stream, create the topology nodes and add them to the topology.
     for (DWORD i = 0; i < cSourceStreams; i++)
     {
-        hr = AddBranchToPartialTopology(pTopology, pSource, pPD, i, hVideoWnd);
+        /*hr = AddBranchToPartialTopology(pTopology, pSource, pPD, i, hVideoWnd);
         if (FAILED(hr))
         {
             goto done;
+        }*/
+        IMFStreamDescriptor *pSD = NULL;
+        BOOL fSelected = FALSE;
+
+        hr = pPD->GetStreamDescriptorByIndex(i, &fSelected, &pSD);
+        if (FAILED(hr)) {
+            goto done;
+        }
+
+        if (fSelected) {
+            IMFMediaTypeHandler *pHandler = NULL;
+            GUID guidMajorType;
+
+            hr = pSD->GetMediaTypeHandler(&pHandler);
+            if (FAILED(hr)) {
+                SafeRelease(&pSD);
+                goto done;
+            }
+
+            hr = pHandler->GetMajorType(&guidMajorType);
+            SafeRelease(&pHandler);
+            if (FAILED(hr)) {
+                SafeRelease(&pSD);
+                goto done;
+            }
+
+            // Only add audio streams to the topology
+            if (guidMajorType == MFMediaType_Audio) {
+                hr = AddBranchToPartialTopology(pTopology, pSource, pPD, i, hVideoWnd);
+                if (FAILED(hr)) {
+                    SafeRelease(&pSD);
+                    goto done;
+                }
+            }
+
+            SafeRelease(&pSD);
         }
     }
 

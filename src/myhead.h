@@ -11,14 +11,11 @@
 #include <map>
 #include <winuser.h>
 #include <windef.h>
-#include "res/resource.h"
 
 //加载head栏
 int Loadhead(HINSTANCE hInstance,HWND hwnd);
 //加载foot栏
 int Loadfoot(HINSTANCE hInstance,HWND hwnd);
-//初始化窗口类
-int init_wc_Class(HINSTANCE hInstance);
 //检测窗口是否创建成功
 int cheackWin(HWND hwnd);
 //加载左边的菜单

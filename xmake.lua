@@ -23,8 +23,8 @@ target("MoMo")
     set_kind("binary")
     add_files(
         "src/*.cpp",
-        "src/win/*.cpp",
-        "src/win/tooltip/*.cpp",
+        "src/wind/*.cpp",
+        "src/wind/tooltip/*.cpp",
         "src/res/*.rc",
         "src/bili_sdk/biliapi.cpp",
         "src/player/*.cpp"
@@ -56,3 +56,7 @@ target("MoMo")
     after_build(function (target)
         os.cp("src/res/emf", target:targetdir() .. "/res/emf")
     end)
+
+target("test_string")
+    set_kind("binary")
+    add_files("test/test_string.cpp")

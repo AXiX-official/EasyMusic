@@ -1,7 +1,7 @@
 #include "tooltip.h"
 
 #include "../../main.h"
-#include "../../res/colors.h"
+#include "../../res/res.h"
 
 LRESULT CALLBACK TooltipProc(HWND hwnd, UINT Message, WPARAM wParam, LPARAM lParam);
 
@@ -15,7 +15,7 @@ Tooltip::Tooltip()
 	tooltipClass.lpfnWndProc = TooltipProc;
 	tooltipClass.hInstance	 = Main_hInstance;
 	tooltipClass.style		 = CS_HREDRAW | CS_VREDRAW | CS_PARENTDC;
-	tooltipClass.hbrBackground = CreateSolidBrush(theme::Color(RGB_INVERSEONSURFACE));
+	tooltipClass.hbrBackground = CreateSolidBrush(TRGB(RGB_INVERSEONSURFACE));
 	tooltipClass.lpszClassName = TEXT("tooltip");
 	if(!RegisterClassEx(&tooltipClass)) {
 		MessageBoxW(NULL, L"窗口类注册失败!",L"错误!",MB_ICONEXCLAMATION|MB_OK);
@@ -66,13 +66,13 @@ int Tooltip::Hide_(){
 int Tooltip::OnPaint_(HWND hwnd, UINT Message, WPARAM wParam, LPARAM lParam){
     PAINTSTRUCT ps;
     HDC hdc = BeginPaint(hwnd, &ps);
-    HPEN hpen = CreatePen(PS_SOLID, 1, theme::Color(RGB_INVERSEPRIMARY));
+    HPEN hpen = CreatePen(PS_SOLID, 1, TRGB(RGB_INVERSEPRIMARY));
     SelectObject(hdc, (HGDIOBJ)hpen);
     Rectangle(hdc,0,0,ps.rcPaint.right,ps.rcPaint.bottom);
     
     HFONT hFont = CreateFont(DDPI(13.333333), 0, 0, 0, 400, FALSE, FALSE, FALSE, DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, DEFAULT_QUALITY, DEFAULT_PITCH | FF_DONTCARE, TEXT("Arial"));
     HGDIOBJ hOldFont = SelectObject(hdc, hFont);
-    SetTextColor(hdc, theme::Color(RGB_INVERSEPRIMARY));
+    SetTextColor(hdc, TRGB(RGB_INVERSEPRIMARY));
     DrawTextW(hdc,this->Text_.c_str(),-1,&ps.rcPaint,DT_CENTER|DT_VCENTER|DT_SINGLELINE);
     DeleteObject(hFont);
     DeleteObject(hpen);

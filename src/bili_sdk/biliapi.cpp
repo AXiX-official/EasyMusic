@@ -83,17 +83,23 @@ namespace biliapi {
                 std::string result = input;
                 std::string start_tag = "<em class=\"keyword\">";
                 std::string end_tag = "</em>";
-                
-                size_t start_pos = result.find(start_tag);
-                if (start_pos != std::string::npos) {
-                    result.erase(start_pos, start_tag.length());
+            
+                size_t start_pos = 0;
+                size_t end_pos = 0;
+            
+                // 循环查找成对的标签
+                while ((start_pos = result.find(start_tag)) != std::string::npos) {
+                    end_pos = result.find(end_tag, start_pos + start_tag.length());
+                    if (end_pos != std::string::npos) {
+                        // 移除成对的标签
+                        result.erase(end_pos, end_tag.length());
+                        result.erase(start_pos, start_tag.length());
+                    } else {
+                        // 如果找不到结束标签，退出循环
+                        break;
+                    }
                 }
-                
-                size_t end_pos = result.find(end_tag);
-                if (end_pos != std::string::npos) {
-                    result.erase(end_pos, end_tag.length());
-                }
-                
+            
                 return result;
             }
         }
@@ -187,6 +193,23 @@ namespace biliapi {
     void from_json(const nlohmann::json& j, VideoPagelistResult& videopagelist_) {
         videopagelist_.code = j["code"].get<int>();
         videopagelist_.data = j["data"].get<std::vector<VideoPage>>();
+    }
+
+    void from_json(const nlohmann::json& j, DashAudioInfo& dashaudioinfo_){
+        dashaudioinfo_.id = j["id"].get<uint32_t>();
+        dashaudioinfo_.baseUrl = j["baseUrl"].get<std::string>();
+        dashaudioinfo_.base_url = j["base_url"].get<std::string>();
+        dashaudioinfo_.backupUrl = j["backupUrl"].get<std::vector<std::string>>();
+        dashaudioinfo_.backup_url = j["backup_url"].get<std::vector<std::string>>();
+        dashaudioinfo_.bandwidth = j["bandwidth"].get<uint32_t>();
+        dashaudioinfo_.codecs = j["codecs"].get<std::string>();
+    }
+
+    void from_json(const nlohmann::json& j, DashInfo& dashinfo_){
+        dashinfo_.code = j["code"].get<int>();
+        auto data = j["data"];
+        dashinfo_.timelength = data["timelength"].get<uint64_t>();
+        dashinfo_.audioInfos = data["dash"]["audio"].get<DashAudioInfos>();
     }
 
     void from_json(const nlohmann::json& j, DurlInfo& durlinfo_) {
@@ -382,6 +405,9 @@ namespace biliapi {
                 }
                 result.hasMore = ret->hasMore;
                 result.videoCount = ret->videoCount;
+                if (result.videoCount < end_offset - start_offset) {
+                    end_offset = result.videoCount;
+                }
                 std::move(ret->videos.begin() + start_offset, ret->videos.begin() + end_offset, std::back_inserter(result.videos));
             }
             return {0, std::make_shared<SearchResult>(result)};

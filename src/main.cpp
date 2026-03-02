@@ -4,6 +4,9 @@
 #include "wind/win_class.hpp"
 #include "bili_sdk/biliapi.h"
 #include "player/player.h"
+#include "bili_proxy.h"
+
+#include <thread>
 
 #ifdef DEBUG
 #include "debug.hpp"
@@ -58,6 +61,9 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	//HRESULT hr = CPlayer::CreateInstance(hwnd, hwnd, &g_pPlayer); 
 	HRESULT hr = MMFPlayer::CreateInstance(false, &g_pPlayer); 
 	//player.SetMusic("BV1iQ4y1u7u2");
+
+	ProxyServer proxy(8089);
+    proxy.start();
 
 	//消息循环
 	MSG msg;

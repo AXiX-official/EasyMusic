@@ -317,6 +317,19 @@ namespace biliapi {
         return ret;
     }
 
+    std::pair<int, DashInfoPtr> GetDashInfo(const std::string& bvid, uint64_t cid) {
+        auto params = nlohmann::json{
+            {"bvid", bvid},
+            {"cid", cid},
+            {"fnval", 16}
+        };
+        auto [code, ret] = GetInfo<DashInfo>("https://api.bilibili.com/x/player/wbi/playurl", params, biliapi::impl::wbi::Get);
+        if (code) {
+            return {code, nullptr};
+        }
+        return {0, ret};
+    }
+
     BasicVideoInfoPtr GetBasicVideoInfo(const std::string& bvid) {
         auto params = nlohmann::json{ {"bvid", bvid} };
         auto [code, ret] = GetInfo<BasicVideoInfo>("https://api.bilibili.com/x/web-interface/view", params, biliapi::impl::wbi::Get);

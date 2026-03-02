@@ -160,6 +160,8 @@ namespace biliapi {
     //DashInfoPtr GetDashInfo(const std::string& bvid, uint64_t cid);
     VideoInfoPtr GetVideoInfo(const std::string& bvid, uint64_t cid);
 
+    std::pair<int, DashInfoPtr> GetDashInfo(const std::string& bvid, uint64_t cid);
+
     /**
      * @brief 获取基本视频信息
      *

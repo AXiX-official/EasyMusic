@@ -14,6 +14,7 @@ add_rules("mode.debug", "mode.release")
 set_encodings("source:utf-8")
 
 add_requires("stb", "nlohmann_json")
+includes("bili_sdk")
 
 if is_mode("release") then
     add_requires("vc-ltl5")
@@ -26,7 +27,6 @@ target("MoMo")
         "src/wind/*.cpp",
         "src/wind/tooltip/*.cpp",
         "src/res/*.rc",
-        "src/bili_sdk/biliapi.cpp",
         "src/player/*.cpp"
     )
 
@@ -45,10 +45,11 @@ target("MoMo")
         "mf", "mfuuid", "mfplat", 
         "user32", "ole32", "advapi32",
         "strmiids", "shlwapi",
-        "winhttp"
+        "winhttp", "ws2_32"
     )
 
     add_packages("stb", "nlohmann_json")
+    add_deps("bili_sdk")
     if is_mode("release") and is_plat("windows") then
         add_packages("vc-ltl5", {configs = {min_version = "6.1.7600.0"}})
     end

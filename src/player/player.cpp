@@ -29,17 +29,19 @@ void Player::SetMusic(std::string& bvid){
 		this->albumPic = util::LoadJPGAsBitmap(cover);
 	}
 	
-	auto cidList = biliapi::GetCidListFromBvid(bvid);
+	/*auto cidList = biliapi::GetCidListFromBvid(bvid);
 	auto videoInfo = biliapi::GetVideoInfo(bvid, cidList[0]);
 	if (!videoInfo) {
         MessageBoxW(NULL, L"Failed to get dash info", L"Error", MB_OK);
         return;
-    }
+    }*/
 	#ifdef DEBUG
-	#include <iostream>
-	std::cout << "Video url: " << videoInfo->durlInfos[0].url << std::endl;
+	//#include <iostream>
+	//std::cout << "Video url: " << videoInfo->durlInfos[0].url << std::endl;
 	#endif
-	String url = videoInfo->durlInfos[0].url;
+	//String url = videoInfo->durlInfos[0].url;
+	std::string murl = "http://127.0.0.1:8089/proxy/" + bvid;
+	String url = murl;
     auto hr = g_pPlayer->OpenURL(((std::wstring)url).c_str(), true);
 	this->playing = g_pPlayer->GetState() == MMFPlayerState::Started ? 1 : 0;
 
